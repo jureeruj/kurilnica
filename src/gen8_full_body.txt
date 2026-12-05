@@ -1,0 +1,87 @@
+W,H=1320,660;TY,CH,CW=30,150,190;RY,BLY=300,326
+circ=[(660,'drop','var(--blue)',[('Bojler','t'),('Wilo · I','s','pump'),('do 35 °C','m','therm')]),
+      (890,'rad','#5856d6',[('Radiatorji kopalnic','t'),('Seltron · I','s','pump'),('do 22 °C','m','therm')]),
+      (1120,'house','var(--green)',[('Radiatorji v hiši','t'),('Grundfos · I','s','pump'),('kotel od 50 °C','o','therm')])]
+v=[f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Spodaj: izklopljeno kurilno olje, kotel Buderus Logano G125 z Logamaticom 2107 in peč Buderus Logano G201 na drva z regulatorjem ATA212. Peč greje vodo v kotlu, iz kotla gre v razdelilnik. Zgoraj trije porabniki: bojler za toplo vodo (Wilo), radiatorji kopalnic (Seltron z mešalnim ventilom) in radiatorji v hiši (Grundfos), ki se zaženejo nad približno 50 stopinj ali po restartu Logamatica.">']
+# --- pipes: blue under ---
+v.append(f'<line x1="448" y1="{BLY}" x2="1191" y2="{BLY}" class="pb" stroke-width="8" stroke-linecap="round"/>')
+v.append(f'<polyline points="448,{BLY} 448,590 425,590" fill="none" class="pb" stroke-width="8" stroke-linejoin="round"/>')
+v.append('<path d="M436 582 L426 590 L436 598" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 18)"/>')
+for x,*_ in circ:
+    c=x+CW//2; v.append(f'<line x1="{c-24}" y1="{TY+CH}" x2="{c-24}" y2="{BLY}" class="pb" stroke-width="8"/>')
+# peč top -> return line (hot)
+v.append(f'<line x1="520" y1="400" x2="520" y2="{BLY}" class="pr" stroke-width="8"/>')
+v.append('<path d="M512 372 L520 362 L528 372" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
+# motorized valve -> peč inlet, cold water fill
+v.append(f'<polyline points="850,{BLY} 850,600 686,600" fill="none" class="pb" stroke-width="6" stroke-linejoin="round"/>')
+v.append('<path d="M702 592 L692 600 L702 608" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 -16)"/>')
+v.append('<polyline points="1300,628 780,628 780,600" fill="none" class="cold" stroke-width="5" stroke-linejoin="round"/>')
+def gate(x,y,vert=False):
+    t=f' transform="rotate(90 {x} {y})"' if vert else ''
+    return f'<g{t}><path d="M{x-9} {y-7} L{x+9} {y+7} L{x+9} {y-7} L{x-9} {y+7} Z" class="valve"/><line x1="{x}" y1="{y}" x2="{x}" y2="{y-14}" stroke="var(--ink)" stroke-width="1.6"/><line x1="{x-6}" y1="{y-14}" x2="{x+6}" y2="{y-14}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>'
+v.append(gate(780,614,True)); v.append(gate(1270,628))
+v.append(f'<path d="M838 {BLY-12} L862 {BLY+12} L862 {BLY-12} L838 {BLY+12} Z" class="valve"/>')
+v.append('<rect x="862" y="336" width="22" height="18" rx="4" fill="var(--ink)"/>')
+v.append('<polyline points="862,346 585,346 585,384" fill="none" class="wire"/><polyline points="585,346 318,346 318,398" fill="none" class="wire"/>')
+v.append('<circle cx="585" cy="346" r="3" fill="var(--mut)"/>')
+v.append('<text x="892" y="350" class="tl2">ventil peči</text>')
+v.append(gi('tap',1236,612))
+# red over
+v.append(f'<line x1="414" y1="{RY}" x2="1239" y2="{RY}" class="pr" stroke-width="8" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="{RY}" class="pr" stroke-width="8" stroke-linecap="round"/>')
+# expansion vessel on flow line
+v.append(f'<line x1="560" y1="276" x2="560" y2="{RY}" stroke="var(--mut)" stroke-width="5"/><circle cx="560" cy="232" r="44" class="body"/><line x1="516" y1="232" x2="604" y2="232" stroke="var(--sep)"/>')
+v.append('<text x="504" y="236" text-anchor="end" class="tl2">raztezna posoda</text>')
+for x,*_ in circ:
+    c=x+CW//2
+    v.append(f'<line x1="{c+24}" y1="{TY+CH}" x2="{c+24}" y2="{RY}" class="pr" stroke-width="8" stroke-linecap="round"/>')
+    v.append(pump(c+24,222))
+v.append('''<line x1="961" y1="264" x2="1009" y2="264" stroke="var(--mut)" stroke-width="3"/>
+<path d="M997 252 L1021 276 L1021 252 L997 276 Z" class="valve"/>
+''')
+# animated flow overlays
+F=[]
+F.append('414,440 414,300 1239,300')
+F.append('1191,326 448,326 448,590 425,590')
+F.append('520,400 520,326')
+F.append('850,326 850,600 686,600')
+for c in (755,985,1215):
+    F.append(f'{c+24},300 {c+24},180')
+    F.append(f'{c-24},180 {c-24},326')
+for pts in F: v.append(f'<polyline points="{pts}" fill="none" class="flow"/>')
+for x,ic,col,lines in circ: v.append(card(x,TY,CW,CH,ic,col,lines))
+v.append(gi('restart',1290,TY+122,'gio'))
+for x,n in ((890,'2'),(1120,'1')):
+    v.append(f'<text x="{x+CW-20}" y="{TY+49}" text-anchor="end" class="bign">{n}</text>')
+# --- oil ---
+v.append('''<path d="M92 540 A32 9 0 0 1 156 540 V610 A32 9 0 0 1 92 610 Z" class="off"/><path d="M92 540 A32 9 0 0 0 156 540" class="off"/>
+<text x="124" y="566" text-anchor="middle" class="tm" style="font-size:12px">Kurilno</text><text x="124" y="580" text-anchor="middle" class="tm" style="font-size:12px">olje</text><g transform="translate(124 596)" class="gim">'+GI['power']+'</g>
+<path d="M156 587 H288" class="off"/>''')
+# --- G125: rounded casing, control panel on top ---
+v.append('''<path d="M210 620 V470 Q210 430 252 430 H383 Q425 430 425 470 V620 Z" class="body"/>
+<path d="M224 620 V476 Q224 444 258 444 H377 Q411 444 411 476 V620" fill="none" stroke="var(--sep)" stroke-width="1.2"/>
+<path d="M236 430 L244 398 H392 L400 430 Z" class="body2"/>
+<text x="318" y="420" text-anchor="middle" class="ts" style="font-size:12px;font-weight:600">Logamatic 2107</text>
+<text x="317.5" y="476" text-anchor="middle" class="tt" style="font-size:17px">Kotel</text><text x="317.5" y="494" text-anchor="middle" class="ts" style="font-size:12px">Buderus Logano G125</text>
+<g transform="translate(294 521)" class="gio">'+GI['clock']+'</g><text x="307" y="526" class="to">22 °C</text><text x="317.5" y="545" text-anchor="middle" class="tm">od 00:00, vsak dan</text>
+
+<rect x="288.5" y="574" width="58" height="26" rx="8" class="off"/><text x="317.5" y="591" text-anchor="middle" class="tm" style="font-size:11px">gorilnik</text>''')
+# --- G201: boxy, side panels, black front, two doors, air flap, ATA on top right with chain ---
+v.append('''<rect x="466" y="400" width="224" height="14" rx="3" class="body"/>
+<rect x="470" y="414" width="216" height="206" class="body"/>
+<rect x="490" y="414" width="176" height="206" class="front"/>
+<rect x="500" y="420" width="156" height="38" rx="3" class="plate"/>
+<text x="578" y="436" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">Peč</text><text x="578" y="451" text-anchor="middle" style="font-size:10.5px;font-weight:500;fill:#fff;opacity:.8">Buderus Logano G201</text>
+<rect x="502" y="464" width="152" height="84" rx="6" class="door"/>
+<rect x="502" y="556" width="152" height="40" rx="5" class="door"/>
+<rect x="528" y="602" width="100" height="14" rx="3" class="door"/>
+<rect x="642" y="384" width="22" height="16" rx="3" fill="var(--ink)"/><circle cx="653" cy="380" r="10" fill="var(--ink)"/>
+<polyline points="663,382 706,392 706,609 628,609" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="2 3"/>''')
+v.append(tile(578,506,'flame','var(--orange)'))
+v.append('<rect x="566" y="384" width="38" height="16" rx="4" fill="var(--orange)"/><text x="585" y="396" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#fff">Imit</text>')
+v.append('<circle cx="626" cy="388" r="10" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/><line x1="626" y1="388" x2="631" y2="382" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>')
+v.append('<text x="540" y="410" text-anchor="end" class="tl2"></text>')
+v.append(gi('wind',723,474)+'<text x="738" y="478" class="tl2">ATA212</text>'+gi('stat',723,504)+'<text x="738" y="508" class="tl2">Imit 40 / 65</text>')
+# step badges
+for n,(bx,by) in enumerate([(512,462),(540,366),(226,404),(690,222),(1150,352),(876,430)],1):
+    v.append(f'<circle cx="{bx}" cy="{by}" r="14" class="step"/><text x="{bx}" y="{by+4.5}" text-anchor="middle" class="stept">{n}</text>')
+v.append('</svg>')

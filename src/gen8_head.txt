@@ -1,0 +1,37 @@
+import json,re
+s=open('shema.src.html').read()
+a=s.index('<svg viewBox'); b=s.index('</svg>')+6
+G={
+'flame':'<path d="M0 -10 C4 -5 8 -2 8 3 A8 8 0 0 1 -8 3 C-8 -1 -5 -3 -4 -7 C-2 -4 -1 -3 0 -10 Z" fill="#fff"/>',
+'drop':'<path d="M0 -10 C5 -3 8 0 8 3.5 A8 8 0 0 1 -8 3.5 C-8 0 -5 -3 0 -10 Z" fill="#fff"/>',
+'rad':'<path d="M-7.5 -7 V7 M-2.5 -7 V7 M2.5 -7 V7 M7.5 -7 V7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+'house':'<path d="M-9 0 L0 -8 L9 0 M-6.5 -2 V8 H6.5 V-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+}
+GI={
+'pump':'<circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/>',
+'therm':'<path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/>',
+'clock':'<circle r="6.5" fill="none"/><path d="M0 -3.5 V0 L2.6 1.8" fill="none"/>',
+'wind':'<path d="M-7 -2 H3 A2.5 2.5 0 1 0 0.5 -4.5 M-7 2 H5 A2.5 2.5 0 1 1 2.5 4.5" fill="none"/>',
+'tap':'<path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none"/><circle cx="5.5" cy="6.5" r="1.4" style="fill:currentColor;stroke:none"/>',
+'power':'<path d="M0 -7 V-1.5 M-4.3 -4.3 A6 6 0 1 0 4.3 -4.3" fill="none"/>',
+'restart':'<path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9" fill="none"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2" fill="none"/>',
+'stat':'<rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="none"/><circle r="3" fill="none"/><path d="M0 0 L1.8 -1.8" fill="none"/>',
+'gauge':'<circle r="6.5" fill="none"/><path d="M0 0 L3.5 -3.5" fill="none"/>',
+}
+def gi(name,x,y,cls='gim'):
+    return f'<g transform="translate({x} {y})" class="{cls}">{GI[name]}</g>'
+def tile(cx,cy,icon,color):
+    return f'<rect x="{cx-18}" y="{cy-18}" width="36" height="36" rx="10" fill="{color}"/><g transform="translate({cx} {cy})">{G[icon]}</g>'
+def card(x,y,w,h,icon,color,lines):
+    o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" class="cardv"/>'+tile(x+38,y+38,icon,color)
+    yy=y+84
+    for k,ln in enumerate(lines):
+        t,c=ln[0],ln[1]; tx=x+20
+        if len(ln)>2:
+            for j,ic in enumerate(ln[2].split('+')):
+                o+=gi(ic,x+27+j*0,yy-4.5,'gio' if c=='o' else 'gim'); tx=x+40
+        o+=f'<text x="{tx}" y="{yy}" class="{ {"t":"tt","s":"ts","o":"to","m":"tm"}[c] }">{t}</text>'
+        yy+= 22 if k==0 else 20
+    return o
+def pump(cx,cy):
+    return f'<circle cx="{cx}" cy="{cy}" r="13" class="pump"/><path d="M{cx-4} {cy-6} L{cx+6} {cy} L{cx-4} {cy+6} Z" fill="var(--ink)"/>'

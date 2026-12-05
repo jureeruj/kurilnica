@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kurilnica">
+<title>Kurilnica P18</title>
+<style>
+/* VOICE: miren, jasen, kot Applova aplikacija
+   IDEA: kurilnica sama je obrazec: vpišeš tja, kjer termometer visi
+   LAYOUT: naslov, dva zavihka (Vnos / Razlaga), shema v beli kartici, pod njo priporočilo, seje in odčitki */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);
+--sep:light-dark(#d2d2d7,#38383a);--fill:light-dark(#f2f2f4,#2c2c2e);--fill2:light-dark(#e5e5ea,#3a3a3c);--red:light-dark(#ff3b30,#ff453a);--blue:light-dark(#007aff,#0a84ff);--orange:light-dark(#ff9500,#ff9f0a);--green:light-dark(#34c759,#30d158);
+--pipe:light-dark(#dcdce1,#3a3a3c);
+--s-kotel:light-dark(#257de0,#338ced);--s-pec:light-dark(#f47230,#e76624);--s-bojler:light-dark(#00b894,#00a888);--s-soba1:light-dark(#008a17,#0aac23);--s-soba2:light-dark(#6a4ce2,#9887ef)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.band{padding:clamp(20px,4vw,48px) max(4vw,14px) 0;max-width:1240px;margin:0 auto}
+main>.band{padding-top:4px}
+h1,h2{font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{margin-top:32px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top>*{flex-shrink:0}.top h1{flex:1 0 auto;margin-right:auto}
+@media (max-width:600px){.top .pill{order:3;flex-basis:100%;justify-content:center}}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--mut);background:var(--card);border-radius:980px;padding:7px 14px;border:0;min-height:36px;cursor:pointer}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.pill.ok i{background:var(--green)}.pill.wait i{background:var(--orange)}.pill.err i{background:var(--red)}
+.gear{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--ink)}
+.gear svg{width:22px;height:22px}
+.tabs{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--fill2);border-radius:12px;padding:3px;margin:20px 0 0;width:min(100%,380px)}
+.tabs button{all:unset;cursor:pointer;text-align:center;font-weight:600;font-size:15px;padding:8px 18px;border-radius:9px;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs button:focus-visible{outline:3px solid var(--orange)}
+.panel{background:var(--card);border-radius:22px;padding:clamp(12px,2vw,24px);margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.05)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.dia{min-width:940px;position:relative}.dia svg{display:block;width:100%;height:auto}
+.dia.entry{min-width:960px}
+svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill:var(--ink)}
+.pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
+.cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
+.pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.tt{font-size:17px;font-weight:600;letter-spacing:-.01em}.ts{font-size:13px;fill:var(--ink)!important}.tm{font-size:13px;fill:var(--mut)!important}.to{font-size:13px;font-weight:600;fill:var(--orange)!important}
+.body{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}.body2{fill:var(--fill2);stroke:var(--ink);stroke-width:1.2}.valve{fill:var(--card);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.tl{font-size:13px}.tl2{font-size:12px;fill:var(--mut)!important}
+.bodyn{fill:var(--fill);stroke:var(--sep);stroke-width:1.4}.frontn{fill:var(--fill2);stroke:var(--sep);stroke-width:1.2}.doorn{fill:none;stroke:var(--sep);stroke-width:1.2}
+.front{fill:light-dark(#3a3a3c,#2c2c2e);stroke:var(--ink);stroke-width:1.2}.door{fill:light-dark(#48484a,#3a3a3c);stroke:light-dark(#1d1d1f,#636366);stroke-width:1.2}.plate{fill:light-dark(#1d1d1f,#000)}
+.cold{stroke:#5ac8fa}.bign{font-size:30px;font-weight:700;fill:var(--mut)!important;letter-spacing:-.02em}
+.wire{stroke:var(--mut);stroke-width:1.4;stroke-dasharray:2 4;stroke-linecap:round}
+.flow{stroke:#fff;stroke-opacity:.75;stroke-width:2.2;stroke-dasharray:3 15;stroke-linecap:round;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}@media(prefers-reduced-motion:reduce){.flow{animation:none;display:none}}
+.step{fill:var(--orange);stroke:var(--card);stroke-width:2}.stept{font-size:14px;font-weight:700;fill:#fff!important}
+.gim{color:var(--mut);stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.gio{color:var(--orange);stroke:var(--orange);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.off{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 4px 0;font-size:12px;color:var(--mut)}
+.legend.icons{margin-top:6px}
+.lgi{width:18px;height:18px;margin-right:6px;vertical-align:-4px;color:var(--mut);stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.note{color:var(--mut);font-size:14px;margin:10px 6px 0}
+.steps{list-style:none;counter-reset:st;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.steps li{counter-increment:st;background:var(--card);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--mut);font-size:15px;margin:0}
+.steps li::before{content:counter(st);position:absolute;left:18px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps b{color:var(--ink);font-weight:600;display:block}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 18px;align-items:baseline}
+.li+.li{border-top:.5px solid var(--sep)}
+.li b{font-weight:600}.li span{font-weight:600;white-space:nowrap;text-align:right}
+.li small{grid-column:1/-1;color:var(--mut);font-size:14px}
+button.li{all:unset;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 18px;align-items:baseline;cursor:pointer;width:100%;box-sizing:border-box}
+button.li:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.tag{font-size:12px;font-weight:600;color:var(--orange);margin-left:6px}
+/* entry header */
+.ehead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:2px 2px 14px}
+.seg{display:inline-grid;grid-template-columns:repeat(4,auto);background:var(--fill);border-radius:10px;padding:3px}
+.jump{display:none;gap:8px;margin:10px 2px 0}.jump button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--blue);background:var(--fill);padding:7px 12px;border-radius:980px}
+@media (max-width:1060px){.jump{display:flex}}
+@media (max-width:600px){.seg{display:grid;width:100%}.seg button{text-align:center;padding:7px 4px}.when{width:100%}}
+.seg button{all:unset;cursor:pointer;font-size:15px;font-weight:600;padding:7px 13px;border-radius:8px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.seg button:focus-visible{outline:3px solid var(--orange)}
+.when{font:500 16px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--fill);border:0;border-radius:10px;padding:8px 10px;min-height:38px}
+.editing{font-size:14px;font-weight:600;color:var(--orange)}
+/* chips on the blank schema */
+.chip{position:absolute;transform:translate(-50%,-50%);width:66px;height:48px;background:var(--card);border:1px solid var(--sep);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 4px;box-shadow:0 1px 3px rgba(0,0,0,.07);cursor:text}
+.chip .cl{font-size:10.5px;line-height:1.1;color:var(--mut);white-space:nowrap;display:flex;gap:4px;align-items:center;pointer-events:none}
+.chip input,.chip select{appearance:none;-webkit-appearance:none;border:0;background:none;outline:0;width:100%;padding:0;margin:0;text-align:center;text-align-last:center;font:600 17px/1.2 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip input::placeholder{color:var(--fill2);font-weight:500}
+.chip select{cursor:pointer}
+.chip.big{width:76px;height:54px}.chip.big input{font-size:21px}
+.chip.sm{width:60px}.chip.setsm{width:52px}
+.chip.set,.chip.setsm{background:var(--fill);border-color:transparent;box-shadow:none}
+.chip.set input::placeholder,.chip.setsm input::placeholder{color:var(--sep)}
+.chip.chg{border-color:var(--orange);box-shadow:0 0 0 2px color-mix(in srgb,var(--orange) 30%,transparent)}
+.chip:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.chip.bad{border-color:var(--red)}
+.chip.val{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.dot.r{background:var(--red)}.dot.b{background:var(--blue)}
+.tgl{position:absolute;transform:translate(-50%,-50%);padding:0;cursor:pointer;font:600 10.5px/1 -apple-system,Inter,system-ui,sans-serif;color:var(--mut);background:var(--card);border:1.5px solid var(--sep)}
+.tgl.pumpb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.tgl.pumpb svg{width:18px;height:18px}
+.tgl.pumpb .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tgl.pumpb[data-v=da]{background:var(--green);border-color:var(--green);color:#fff}
+.tgl.pumpb[data-v=da] .nm{color:var(--green)}
+.tgl.pumpb[data-v=ne]{background:var(--fill2);border-color:var(--fill2);color:var(--ink)}
+.tgl.pumpb[data-v=ne] .nm{color:var(--ink)}
+.tgl.rst{height:34px;border-radius:10px;padding:0 10px;display:flex;gap:5px;align-items:center;font-size:12px}
+.tgl.rst svg{width:15px;height:15px}
+.tgl.rst[data-v=da]{background:var(--orange);border-color:var(--orange);color:#fff}
+.tgl:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.below{display:flex;gap:10px;flex-wrap:wrap;margin:14px 2px 0;align-items:center}
+.below input{flex:1 1 260px;font:16px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--fill);border:0;border-radius:10px;padding:10px 12px;min-height:44px}
+.hint{color:var(--mut);font-size:13px;margin:10px 4px 0}
+.savebar{position:fixed;left:0;right:0;bottom:0;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);border-top:.5px solid var(--sep);display:flex;gap:10px;justify-content:center;z-index:5}
+.savebar[hidden]{display:none}
+button.go,button.sec,button.del{font:600 17px -apple-system,Inter,system-ui,sans-serif;min-height:50px;padding:12px 26px;border-radius:14px;border:0;cursor:pointer}
+button.go{background:var(--blue);color:#fff;flex:0 1 420px}
+button.sec{background:var(--fill2);color:var(--ink)}
+button.del{background:none;color:var(--red)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.err{color:var(--red);font-size:14px;margin:8px 4px 0;min-height:1em}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:980px;font-size:15px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.banner{background:var(--card);border-radius:16px;padding:14px 18px;margin-top:16px;color:var(--mut);font-size:15px}
+.banner b{color:var(--ink)}
+/* analysis */
+.reco{background:var(--card);border-radius:22px;padding:20px 22px;display:grid;gap:8px}
+.reco .k{font-size:13px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.reco .big{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.reco p{margin:0;color:var(--mut);font-size:15px}
+.reco button{justify-self:start;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border-radius:16px;padding:14px 16px}
+.stat .n{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--mut)}
+.stat .w{color:var(--orange)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:12px}
+.chart{background:var(--card);border-radius:18px;padding:16px 16px 10px;position:relative}
+.chart h3{font-size:15px;margin:0 0 4px}
+.chart .lg{display:flex;gap:12px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.chart .lg span{display:inline-flex;align-items:center;gap:5px}
+.chart .lg i{width:12px;height:3px;border-radius:2px}
+.chart svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.chart .grid{stroke:var(--fill2);stroke-width:1}
+.chart .ax{font-size:11px;fill:var(--mut)}
+.chart .goal{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}
+.chart .cross{stroke:var(--mut);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;line-height:1.45;padding:7px 10px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.selrow{display:flex;gap:10px;align-items:center;margin:0 4px 12px;flex-wrap:wrap}
+.selrow select{font:600 15px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:10px;padding:8px 12px;min-height:38px}
+.empty{color:var(--mut);font-size:15px;padding:16px 18px}
+/* dialog */
+dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100vw - 24px);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dlg{padding:20px 20px 24px;display:grid;gap:12px}
+.dlg h2{margin:6px 2px 0;font-size:22px}
+.dlg h3{margin:12px 2px 0;font-size:17px}
+.form{background:var(--card);border-radius:14px;overflow:hidden}
+.form label{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;padding:6px 14px;min-height:46px;font-size:15px}
+.form label+label{border-top:.5px solid var(--sep)}
+.form input{border:0;background:none;font:16px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);width:100%;padding:6px 0;outline:0}
+.dlg ol{margin:0;padding-left:1.25em;color:var(--mut);font-size:14px}.dlg ol li{margin-bottom:5px}
+.dlg code{font-size:13px;background:var(--fill2);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:13px;color:var(--mut);margin:0 4px}
+.x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--fill2);color:var(--ink);font-size:18px;cursor:pointer;padding:0}
+@media (max-width:600px){h2{font-size:21px}.reco .big{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <h1>Kurilnica P18</h1>
+    <button type="button" class="pill" id="sync" title="Pošlji zdaj"><i></i><span>…</span></button>
+    <button type="button" class="gear" id="gear" aria-label="Nastavitve in povezava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-vnos" aria-controls="p-vnos" aria-selected="true">Vnos</button>
+    <button type="button" role="tab" id="t-razlaga" aria-controls="p-razlaga" aria-selected="false">Razlaga</button>
+  </div>
+</header>
+
+<main>
+<section class="band" id="p-vnos" role="tabpanel" aria-labelledby="t-vnos">
+  <div class="banner" id="nocon" hidden><b>Odčitki se zaenkrat hranijo samo v tem telefonu.</b> Za shranjevanje v GitHub odpri nastavitve (zobnik zgoraj desno).</div>
+  <div class="panel">
+    <div class="ehead">
+      <div class="seg" id="ev" role="group" aria-label="Dogodek"></div>
+      <input type="datetime-local" class="when" id="when" aria-label="Čas odčitka">
+      <span class="editing" id="editing" hidden>Urejaš shranjen odčitek</span>
+    </div>
+    <div class="scroll" id="escroll"><div class="dia entry" id="entry">__BLANK__</div></div>
+    <div class="jump" id="jump"><button type="button" data-x="0">Peč in kotel</button><button type="button" data-x=".5">Bojler</button><button type="button" data-x="1">Kopalnice in hiša</button></div>
+    <p class="hint">Vpiši, kar ta hip vidiš; prazna polja so v redu. Siva polja so nastavitve in ostanejo do spremembe. Krog ob črpalki tapni: zelen teče, siv stoji.</p>
+    <div class="below"><input id="opomba" placeholder="Opomba (npr. vlažna drva, restart ob 19:10)" autocomplete="off"></div>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+
+  <h2>Naslednji poskus</h2>
+  <div id="reco"></div>
+
+  <h2>Seja</h2>
+  <div class="selrow"><select id="sess" aria-label="Izberi sejo"></select><span class="small" id="sessinfo"></span></div>
+  <div class="stats" id="stats"></div>
+  <div class="charts" id="charts"></div>
+
+  <h2>Primerjava nastavitev</h2>
+  <div class="list" id="cmp"></div>
+  <p class="small" style="margin-top:8px">Ocena je čas do tople sobe 2 v minutah, s kaznijo za pregreto peč, vroč bojler in restart. Manj je bolje.</p>
+
+  <h2>Odčitki</h2>
+  <div class="list" id="log"></div>
+</section>
+
+<section class="band" id="p-razlaga" role="tabpanel" aria-labelledby="t-razlaga" hidden>
+  <div class="panel">
+    <div class="scroll"><div class="dia">__FULL__</div></div>
+  </div>
+  __RAZLAGA__
+</section>
+</main>
+
+<div class="savebar" id="bar">
+  <button type="button" class="del" id="bdel" hidden>Izbriši</button>
+  <button type="button" class="sec" id="bcancel" hidden>Prekliči</button>
+  <button type="button" class="go" id="bsave">Shrani odčitek</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg" aria-labelledby="dlgh">
+  <div class="dlg">
+    <button type="button" class="x" id="dlgx" aria-label="Zapri">×</button>
+    <h2 id="dlgh">Povezava z GitHubom</h2>
+    <div class="form">
+      <label>Lastnik<input id="c-owner" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="uporabniško ime"></label>
+      <label>Zasebni repo<input id="c-repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kurilnica-podatki"></label>
+      <label>Veja<input id="c-branch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="main"></label>
+      <label>Datoteka<input id="c-path" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="odcitki.csv"></label>
+      <label>Žeton<input id="c-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+    </div>
+    <div class="row"><button type="button" class="go" id="c-save" style="flex:0 1 auto">Shrani in preveri</button><button type="button" class="del" id="c-forget">Pozabi žeton</button></div>
+    <p class="small" id="c-msg"></p>
+    <ol>
+      <li>Na GitHubu ustvari <b>zasebni</b> repo, npr. <code>kurilnica-podatki</code>, z datoteko README.</li>
+      <li>Settings › Developer settings › Fine-grained tokens › Generate new token. Repository access: <b>Only select repositories</b> › ta repo. Permissions › Contents: <b>Read and write</b>. Rok: 1 leto.</li>
+      <li>Žeton prilepi zgoraj. Ostane samo v tem brskalniku na telefonu; v repo in na stran se ne zapiše.</li>
+    </ol>
+    <h3>Cilji</h3>
+    <div class="form">
+      <label>Soba 1 °C<input id="g-soba1" inputmode="decimal"></label>
+      <label>Soba 2 °C<input id="g-soba2" inputmode="decimal"></label>
+      <label>Peč največ<input id="g-pec" inputmode="decimal"></label>
+      <label>Bojler največ<input id="g-bojler" inputmode="decimal"></label>
+    </div>
+    <h3>Podatki</h3>
+    <div class="row">
+      <label class="sec" style="font-weight:600;padding:12px 18px;border-radius:14px;background:var(--fill2);cursor:pointer">Uvozi CSV iz Scriptable<input type="file" id="imp" accept=".csv,text/csv,text/plain" hidden></label>
+      <button type="button" class="sec" id="exp">Izvozi CSV</button>
+    </div>
+    <p class="small" id="imsg"></p>
+  </div>
+</dialog>
+
+<script type="application/json" id="chips">__CHIPS__</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const COLS=['id','cas','dogodek','pec','kotel','k1_tece','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','poln_pred','poln_po','ventil_pec','ventil_k2','restart','k2_rdec','k2_moder','wilo_tece','seltron_tece','bojl_rdec','bojl_moder','ata212','imit_l','imit_r','grundfos','wilo','seltron','seltron_t','glave1','glave2','program','mesalni','opomba'];
+const CFG=['ata212','imit_l','imit_r','grundfos','wilo','seltron','seltron_t','glave1','glave2','program','mesalni'];
+const CFG0={ata212:'',imit_l:'40',imit_r:'65',grundfos:'I',wilo:'I',seltron:'I',seltron_t:'22',glave1:'1.5',glave2:'3.25',program:'moj 22',mesalni:'auto'};
+const NUMS=['pec','kotel','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','k2_rdec','k2_moder','bojl_rdec','bojl_moder','ata212','imit_l','imit_r','seltron_t'];
+const EV=[['prihod','Prihod'],['zakuril','Zakuril'],['drva','Drva'],['odcitek','Odčitek']];
+const EVN=Object.fromEntries(EV);
+const NAMES={pec:'peč',kotel:'kotel',bojler:'bojler',soba1:'soba 1',soba2:'soba 2',zunaj:'zunaj',grundfos:'Grundfos',wilo:'Wilo',seltron:'Seltron',seltron_t:'kopalnice',glave1:'glave soba 1',glave2:'glave soba 2',ata212:'ATA212',imit_l:'Imit levi',imit_r:'Imit desni',mesalni:'regulator kopalnic',program:'program',ventil_pec:'ventil peči'};
+const rng=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(+x.toFixed(2));return o};
+const OPT={stage:['I','II','III'],glave:rng(1,5,.25),clock:rng(.5,12,.5),poln:[0,25,50,75,100],mesalni:['auto','ročno']};
+const OK={grundfos:'stage',wilo:'stage',seltron:'stage',glave1:'glave',glave2:'glave',ventil_pec:'clock',ventil_k2:'clock',poln_pred:'poln',poln_po:'poln',mesalni:'mesalni'};
+const frac=v=>{v=+v;const w=Math.floor(v),f=Math.round((v-w)*4);return (w||'')+(['','¼','½','¾'][f]||'')||'0'};
+const half=v=>{v=+v;const w=Math.floor(v);return (v-w>=.5?(w||'')+'½':String(w))};
+function fmtOpt(kind,v){if(v===''||v==null)return '–';if(kind==='glave')return frac(v);if(kind==='clock')return half(v);if(kind==='poln')return v+'%';return String(v)}
+function fmtVal(k,v){if(v===''||v==null)return '–';const kd=OK[k];if(kd)return fmtOpt(kd,v);if(NUMS.includes(k))return String(v).replace('.',',');return v}
+const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
+
+/* ---------- storage ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem('k18:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){localStorage.setItem('k18:'+k,JSON.stringify(v))}};
+const DEF={owner:'__OWNER__',repo:'__REPO__',branch:'main',path:'odcitki.csv',token:''};
+let conn=Object.assign({},DEF,LS.get('conn',{}));
+for(const k of ['owner','repo'])if(!conn[k])conn[k]=DEF[k];
+/* one-time setup link: …/#k=<token>  → saved on this phone, removed from the address bar */
+{const m=location.hash.match(/^#k=([A-Za-z0-9_]+)/);if(m){conn.token=m[1];LS.set('conn',conn);history.replaceState(null,'',location.pathname+location.search+'#vnos')}}
+let cache=LS.get('cache',[]), queue=LS.get('queue',[]);
+let cfg=Object.assign({},CFG0,LS.get('cfg',{}));
+let goals=Object.assign({soba1:14,soba2:21,pec:90,bojler:60},LS.get('goals',{}));
+const ready=()=>!!(conn.owner&&conn.repo&&conn.token);
+function applyOps(base,ops){const m=new Map(base.map(r=>[r.id,r]));for(const o of ops){if(o.op==='del')m.delete(o.id);else m.set(o.row.id,o.row)}return [...m.values()].sort((a,b)=>a.cas<b.cas?-1:a.cas>b.cas?1:0)}
+const rows=()=>applyOps(cache,queue);
+const pendingIds=()=>new Set(queue.map(o=>o.op==='del'?o.id:o.row.id));
+
+/* ---------- CSV ---------- */
+function toCSV(rs){const q=v=>{v=v==null?'':String(v);return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return COLS.join(';')+'\n'+rs.map(r=>COLS.map(c=>q(r[c])).join(';')).join('\n')+(rs.length?'\n':'')}
+function parseCSV(t){t=t.replace(/^﻿/,'');const fl=t.split(/\r?\n/)[0]||'';const sep=(fl.split(';').length>=fl.split(',').length)?';':',';
+  const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;else if(ch===sep){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=ch}
+  if(f!==''||row.length){row.push(f);out.push(row)}return out}
+function fromCSV(t){const a=parseCSV(t);if(!a.length)return[];const h=a[0].map(s=>s.trim());return a.slice(1).filter(r=>r.some(x=>x!=='')).map(r=>{const o={};COLS.forEach(c=>o[c]='');h.forEach((k,i)=>o[k]=(r[i]??'').trim());return o})}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- GitHub ---------- */
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+function api(p,o={}){return fetch('https://api.github.com/repos/'+encodeURIComponent(conn.owner)+'/'+encodeURIComponent(conn.repo)+p,Object.assign({cache:'no-store'},o,{headers:Object.assign({Authorization:'Bearer '+conn.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},o.headers||{})}))}
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x)};
+class HttpErr extends Error{constructor(s){super('HTTP '+s);this.status=s}}
+async function pull(){
+  const u='/contents/'+enc(conn.path)+'?ref='+encodeURIComponent(conn.branch||'main');
+  const r=await api(u);
+  if(r.status===404)return {rows:[],sha:null};
+  if(!r.ok)throw new HttpErr(r.status);
+  const j=await r.json();let t;
+  if(j.content)t=b64d(j.content);
+  else{const r2=await api(u,{headers:{Accept:'application/vnd.github.raw+json'}});if(!r2.ok)throw new HttpErr(r2.status);t=await r2.text()}
+  return {rows:fromCSV(t),sha:j.sha};
+}
+let syncing=false,lastErr='',lastOk=LS.get('lastOk',0);
+async function sync(){
+  if(syncing||!ready()){status();return}
+  syncing=true;status();
+  try{
+    for(let a=0;a<4;a++){
+      const {rows:remote,sha}=await pull();
+      if(!queue.length){cache=remote;break}
+      const n=queue.length,merged=applyOps(remote,queue.slice(0,n));
+      const first=queue[0],msg=n===1?(first.op==='del'?'Izbrisan odčitek':'Odčitek '+dshort(first.row.cas)):'Odčitki ('+n+')';
+      const body={message:msg,content:b64e(toCSV(merged)),branch:conn.branch||'main'};if(sha)body.sha=sha;
+      const r=await api('/contents/'+enc(conn.path),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(r.status===409||r.status===422){await new Promise(res=>setTimeout(res,600*(a+1)));continue}
+      if(!r.ok)throw new HttpErr(r.status);
+      cache=merged;queue=queue.slice(n);LS.set('queue',queue);
+      if(!queue.length)break;
+    }
+    LS.set('cache',cache);lastErr='';lastOk=Date.now();LS.set('lastOk',lastOk);
+  }catch(e){lastErr=!navigator.onLine?'offline':(e.status===401?'Žeton ni veljaven':e.status===403?'Žeton nima pravice pisanja':e.status===404?'Repo ni najden':e.status?'GitHub: '+e.status:'Ni povezave')}
+  syncing=false;status();renderAll();
+}
+function status(){
+  const p=$('#sync'),s=p.querySelector('span');p.className='pill';
+  $('#nocon').hidden=ready();
+  if(!ready()){s.textContent=queue.length?'V telefonu: '+queue.length:'Samo v telefonu';p.classList.add(queue.length?'wait':'idle');return}
+  if(syncing){s.textContent='Pošiljam …';p.classList.add('wait');return}
+  if(queue.length){s.textContent=(lastErr==='offline'?'Brez signala · čaka ':'Čaka ')+queue.length;p.classList.add(lastErr&&lastErr!=='offline'?'err':'wait');if(lastErr&&lastErr!=='offline')s.textContent=lastErr+' · čaka '+queue.length;return}
+  if(lastErr&&lastErr!=='offline'){s.textContent=lastErr;p.classList.add('err');return}
+  s.textContent='Shranjeno v GitHub';p.classList.add('ok');
+}
+
+/* ---------- time helpers ---------- */
+const z2=n=>String(n).padStart(2,'0');
+const lt=d=>d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())+'T'+z2(d.getHours())+':'+z2(d.getMinutes());
+const tms=c=>+new Date(c);
+function dshort(c){const d=new Date(c);return isNaN(d)?c:d.getDate()+'. '+(d.getMonth()+1)+'. · '+z2(d.getHours())+':'+z2(d.getMinutes())}
+function hm(c){const d=new Date(c);return z2(d.getHours())+':'+z2(d.getMinutes())}
+const DAYS=['ned','pon','tor','sre','čet','pet','sob'];
+function dlong(ms){const d=new Date(ms);return DAYS[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.'}
+const mins=m=>m==null?'–':m<60?m+' min':Math.floor(m/60)+' h '+z2(m%60);
+
+/* ---------- entry form on the blank schema ---------- */
+const CH=JSON.parse($('#chips').textContent);
+const ICON_PUMP='<svg viewBox="-9 -9 18 18"><path d="M-3 -5 L5.5 0 L-3 5 Z" fill="currentColor"/></svg>';
+const ICON_RST='<svg viewBox="-9 -9 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2"/></svg>';
+let ev='odcitek',editId=null,whenTouched=false;
+function buildEntry(){
+  const box=$('#entry');
+  for(const [k,x,y,kind,label,extra] of CH.chips){
+    const pos='left:'+((x-(CH.X0||0))/CH.W*100).toFixed(3)+'%;top:'+(y/CH.H*100).toFixed(3)+'%';
+    let el;
+    if(kind==='pump'){el=document.createElement('button');el.type='button';el.className='tgl pumpb';el.innerHTML=ICON_PUMP+'<span class="nm">'+label+'</span>';el.dataset.k=k;el.dataset.v='';el.setAttribute('aria-label',label+': ni označeno');
+      el.onclick=()=>{const n={'':'da','da':'ne','ne':''}[el.dataset.v];setTgl(el,n)}}
+    else if(kind==='tog'){el=document.createElement('button');el.type='button';el.className='tgl rst';el.innerHTML=ICON_RST+'<span>'+label+'</span>';el.dataset.k=k;el.dataset.v='';el.setAttribute('aria-pressed','false');
+      el.onclick=()=>setTgl(el,el.dataset.v==='da'?'':'da')}
+    else{
+      el=document.createElement('label');el.className='chip '+extra.split(' ').filter(e=>['big','sm','set','setsm'].includes(e)).join(' ');
+      const dot=extra==='r'?'<i class="dot r"></i>':extra==='b'?'<i class="dot b"></i>':'';
+      const cl='<span class="cl">'+dot+label+'</span>';
+      if(kind==='sel'){const kd=OK[k];const opts=OPT[kd];
+        el.innerHTML=cl+'<select data-k="'+k+'" aria-label="'+(NAMES[k]||label)+'">'+(CFG.includes(k)?'':'<option value="">–</option>')+opts.map(o=>'<option value="'+o+'">'+fmtOpt(kd,o)+'</option>').join('')+'</select>'}
+      else el.innerHTML=cl+'<input data-k="'+k+'" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="'+(NAMES[k]||label)+'">';
+      if(extra==='set'||extra==='setsm')el.classList.add(extra);
+    }
+    el.style.cssText+=';'+pos;el.dataset.key=k;box.appendChild(el);
+  }
+  box.addEventListener('input',e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.remove('bad');markChip(c)});
+  box.addEventListener('change',e=>{const c=e.target.closest('.chip');if(c)markChip(c)});
+  $('#ev').innerHTML=EV.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===ev)+'">'+t+'</button>').join('');
+  $('#ev').onclick=e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.v;$$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('#when').addEventListener('input',()=>whenTouched=true);
+}
+function setTgl(el,v){el.dataset.v=v;if(el.classList.contains('rst'))el.setAttribute('aria-pressed',v==='da');else{const nm=el.querySelector('.nm').textContent;el.setAttribute('aria-label',nm+': '+(v==='da'?'teče':v==='ne'?'ne teče':'ni označeno'))}}
+function field(k){return $('#entry [data-k="'+k+'"]')}
+function markChip(c){const f=c.querySelector('input,select');if(!f)return;const k=f.dataset.k;
+  c.classList.toggle('val',!CFG.includes(k)&&f.value!=='');
+  c.classList.toggle('chg',CFG.includes(k)&&String(f.value)!==String(cfg[k]??''))}
+function lastRow(){const r=rows();return r[r.length-1]}
+function fillForm(row){
+  const last=lastRow(),recent=last&&Date.now()-tms(last.cas)<12*3600e3;
+  for(const [k] of CH.chips){const f=field(k);if(!f)continue;
+    if(f.classList.contains('tgl')){setTgl(f,row?row[k]||'':'');continue}
+    if(CFG.includes(k))f.value=row?(row[k]??''):(cfg[k]??'');
+    else f.value=row?(row[k]??''):'';
+    if(f.tagName==='INPUT')f.placeholder=CFG.includes(k)?'–':(recent&&last[k]!==''&&!row?String(last[k]).replace('.',','):'–');
+    f.closest('.chip').classList.remove('bad');markChip(f.closest('.chip'));
+  }
+  ev=row?row.dogodek||'odcitek':(!last||Date.now()-tms(last.cas)>8*3600e3?'prihod':'odcitek');
+  $$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ev));
+  $('#when').value=row?row.cas:lt(new Date());whenTouched=!!row;
+  $('#opomba').value=row?row.opomba||'':'';
+  $('#editing').hidden=!row;$('#bdel').hidden=!row;$('#bcancel').hidden=!row;
+  $('#bsave').textContent=row?'Shrani popravek':'Shrani odčitek';$('#err').textContent='';
+}
+function collect(){
+  const r={};COLS.forEach(c=>r[c]='');let bad=[],any=false;
+  for(const [k] of CH.chips){const f=field(k);if(!f)continue;
+    let v=f.classList.contains('tgl')?f.dataset.v:f.value.trim();
+    if(NUMS.includes(k)&&v!==''){const n=num(v);if(n==null||n<-40||n>130){bad.push(k);f.closest('.chip').classList.add('bad');continue}v=String(n)}
+    r[k]=v;if(v!==''&&!CFG.includes(k))any=true}
+  for(const k of CFG)if(r[k]===''&&!field(k))r[k]=cfg[k]??'';
+  r.cas=$('#when').value||lt(new Date());r.dogodek=ev;r.opomba=$('#opomba').value.trim();r.id=editId||newId();
+  return {r,bad,any:any||!!r.opomba||ev!=='odcitek'};
+}
+function save(){
+  const {r,bad,any}=collect();
+  if(bad.length){$('#err').textContent='Preveri označena polja: '+bad.map(k=>NAMES[k]||k).join(', ')+'.';return}
+  if(!any){$('#err').textContent='Vpiši vsaj eno vrednost.';return}
+  queue.push({op:'put',row:r});LS.set('queue',queue);
+  if(!editId){for(const k of CFG)cfg[k]=r[k];LS.set('cfg',cfg)}
+  const was=editId;editId=null;fillForm(null);renderAll();
+  toast(was?'Popravek shranjen':'Shranjeno'+(ready()?'':' v telefon'));sync();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function edit(id){const r=rows().find(x=>x.id===id);if(!r)return;editId=id;fillForm(r);showTab('vnos');window.scrollTo({top:0,behavior:'smooth'})}
+function del(){if(!editId||!confirm('Izbrišem ta odčitek?'))return;queue.push({op:'del',id:editId});LS.set('queue',queue);editId=null;fillForm(null);renderAll();toast('Izbrisano');sync()}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- analysis ---------- */
+function sessions(rs){const S=[];let cur=null,prev=0;
+  for(const r of rs){const t=tms(r.cas);if(isNaN(t))continue;if(!cur||r.dogodek==='prihod'||t-prev>8*3600e3){cur=[];S.push(cur)}cur.push(r);prev=t}
+  return S.map(analyse)}
+function analyse(R){
+  const t=r=>tms(r.cas),z=R.find(r=>r.dogodek==='zakuril'),t0=t(z||R[0]);
+  const vals=k=>R.map(r=>num(r[k])).filter(v=>v!=null);
+  const mx=k=>{const v=vals(k);return v.length?Math.max(...v):null};
+  const first=(k,p)=>{const r=R.find(r=>t(r)>=t0&&num(r[k])!=null&&p(num(r[k])));return r?Math.round((t(r)-t0)/6e4):null};
+  const base=z||R[0],c={};CFG.forEach(k=>c[k]=base[k]??'');
+  const zv=vals('zunaj');
+  const m={R,start:t(R[0]),t0,end:t(R[R.length-1]),cfg:c,n:R.length,
+    zunaj:zv.length?Math.round(zv.reduce((a,b)=>a+b,0)/zv.length*10)/10:null,
+    t_k50:first('kotel',v=>v>=50),t_s2:first('soba2',v=>v>=goals.soba2-.5),t_s1:first('soba1',v=>v>=goals.soba1-.5),
+    max_pec:mx('pec'),max_boj:mx('bojler'),max_kot:mx('kotel'),max_s2:mx('soba2'),max_s1:mx('soba1'),
+    restart:R.some(r=>r.restart==='da'),pumpOff:R.some(r=>r.k1_tece==='ne'&&num(r.kotel)!=null&&num(r.kotel)>=50)};
+  m.dur=Math.round((m.end-t0)/6e4);
+  const hasS2=vals('soba2').length>=2;
+  if(!hasS2||R.length<3)m.score=null;
+  else{let sc=m.t_s2!=null?m.t_s2:Math.max(m.dur,240)+Math.max(0,goals.soba2-(m.max_s2??0))*60;
+    if(m.max_pec!=null)sc+=Math.max(0,m.max_pec-goals.pec)*10;
+    if(m.max_boj!=null)sc+=Math.max(0,m.max_boj-goals.bojler)*5;
+    if(m.restart)sc+=30;
+    if(m.max_s2!=null)sc+=Math.max(0,m.max_s2-goals.soba2-1.5)*20;
+    m.score=Math.round(sc)}
+  return m;
+}
+const TEST=['grundfos','wilo','seltron','glave1','glave2','ata212','imit_l','imit_r','seltron_t','mesalni'];
+const sameCfg=(a,b)=>TEST.every(k=>String(a[k]??'')===String(b[k]??''));
+function stepOpt(k,v,d){const kd=OK[k];if(kd){const o=OPT[kd].map(String),i=o.indexOf(String(v));const j=i+d;return i<0||j<0||j>=o.length?null:o[j]}
+  const n=num(v);return n==null?null:String(n+d*5)}
+function recommend(S){
+  const done=S.filter(s=>s.score!=null);
+  if(!done.length)return {title:'Izhodiščne nastavitve',why:'Še ni cele seje za primerjavo. Ob prihodu vpiši sobi in zunaj, ob zakurjenju vse, nato vsako uro 3 ure. To je prva meritev, s katero bomo primerjali.',ch:null};
+  const L=done[done.length-1],c=L.cfg,ch=(k,d,why)=>{const to=stepOpt(k,c[k],d);return to==null?null:{k,from:c[k],to,why}};
+  let r=null;const F=v=>String(v).replace('.',',');
+  if(L.max_pec!=null&&L.max_pec>goals.pec)r=ch('grundfos',1,'Peč je dosegla '+F(L.max_pec)+' °C. Močnejša črpalka hiše odvzame več toplote.')||ch('ata212',-1,'Peč je dosegla '+F(L.max_pec)+' °C. ATA212 naj prej priprta zrak.');
+  if(!r&&L.max_boj!=null&&L.max_boj>goals.bojler)r=ch('wilo',-1,'Bojler je dosegel '+F(L.max_boj)+' °C.')||ch('ata212',-1,'Bojler je dosegel '+F(L.max_boj)+' °C; peč naj gori bolj umirjeno.');
+  if(!r&&(L.t_s2==null||L.t_s2>180))r=(num(c.glave2)!=null&&num(c.glave2)<4?ch('glave2',1,'Soba 2 je '+(L.t_s2==null?'cilja ni dosegla':'cilj dosegla šele po '+mins(L.t_s2))+'.'):null)||ch('grundfos',1,'Soba 2 se greje prepočasi.');
+  if(!r&&L.max_s2!=null&&L.max_s2>goals.soba2+1.5)r=ch('glave2',-1,'Soba 2 je šla do '+F(L.max_s2)+' °C, cilj je '+F(goals.soba2)+' °C.');
+  if(!r&&L.max_s1!=null&&L.max_s1>goals.soba1+1.5)r=ch('glave1',-1,'Soba 1 je šla do '+F(L.max_s1)+' °C, cilj je '+F(goals.soba1)+' °C.');
+  if(!r&&L.max_s1!=null&&L.max_s1<goals.soba1-1)r=ch('glave1',1,'Soba 1 je ostala pri '+F(L.max_s1)+' °C.');
+  if(r)return {title:NAMES[r.k]+': '+fmtVal(r.k,r.from)+' → '+fmtVal(r.k,r.to),why:r.why+' Spremeni samo to, ostalo pusti.',ch:r};
+  const reps=done.filter(s=>sameCfg(s.cfg,c)).length;
+  if(reps<2)return {title:'Ponovi iste nastavitve',why:'Zadnja seja je šla dobro ('+mins(L.t_s2)+' do tople sobe 2). Še ena enaka seja pokaže, ali je bila sreča ali pravilo.',ch:null};
+  const best=done.reduce((a,b)=>b.score<a.score?b:a);
+  for(const [k,d] of [['grundfos',-1],['glave2',-1],['ata212',-1],['wilo',1],['glave2',1]]){
+    const to=stepOpt(k,best.cfg[k],d);if(to==null)continue;const nc=Object.assign({},best.cfg,{[k]:to});
+    if(!done.some(s=>sameCfg(s.cfg,nc)))return {title:NAMES[k]+': '+fmtVal(k,best.cfg[k])+' → '+fmtVal(k,to),why:'Najboljša nastavitev je potrjena. Preizkusi en korak stran, da vidimo, ali gre še bolje.',ch:{k,from:best.cfg[k],to}};
+  }
+  return {title:'Drži najboljšo nastavitev',why:'Okolica najboljše nastavitve je preizkušena.',ch:null};
+}
+function renderReco(S){
+  const r=recommend(S),box=$('#reco');
+  box.innerHTML='<div class="reco"><div class="k">Za naslednje kurjenje</div><div class="big"></div><p></p></div>';
+  box.querySelector('.big').textContent=r.title;box.querySelector('p').textContent=r.why;
+  if(r.ch&&String(cfg[r.ch.k])!==String(r.ch.to)){const b=document.createElement('button');b.type='button';b.className='go';b.style.flex='0 0 auto';b.textContent='Nastavi v obrazcu';
+    b.onclick=()=>{cfg[r.ch.k]=r.ch.to;LS.set('cfg',cfg);if(!editId){const f=field(r.ch.k);if(f){f.value=r.ch.to;markChip(f.closest('.chip'))}}toast('Nastavljeno: '+NAMES[r.ch.k]+' '+fmtVal(r.ch.k,r.ch.to));renderReco(S)};
+    box.querySelector('.reco').appendChild(b)}
+  else if(r.ch){const p=document.createElement('p');p.textContent='Že nastavljeno v obrazcu. Ne pozabi prestaviti tudi na napravi.';box.querySelector('.reco').appendChild(p)}
+}
+function renderStats(s){
+  const st=$('#stats');if(!s){st.innerHTML='';$('#charts').innerHTML='<div class="chart empty">Ko vpišeš prve odčitke, se tu izriše potek.</div>';$('#sessinfo').textContent='';return}
+  const F=v=>v==null?'–':String(v).replace('.',',')+' °C';
+  const cards=[[mins(s.t_s2),'do tople sobe 2',false],[mins(s.t_k50),'do kotla 50 °C',false],[F(s.max_pec),'najvišja peč',s.max_pec>goals.pec],[F(s.max_boj),'najvišji bojler',s.max_boj>goals.bojler],[s.score==null?'–':s.score,'ocena',false]];
+  if(s.restart)cards.push(['da','restart Logamatica',true]);
+  st.innerHTML=cards.map(([n,l,w])=>'<div class="stat"><div class="n'+(w?' w':'')+'">'+n+'</div><div class="l">'+l+'</div></div>').join('');
+  const c=s.cfg;$('#sessinfo').textContent=s.n+' odčitkov · zunaj '+(s.zunaj==null?'–':String(s.zunaj).replace('.',',')+' °C')+' · Grundfos '+fmtVal('grundfos',c.grundfos)+' · glave '+fmtVal('glave1',c.glave1)+'/'+fmtVal('glave2',c.glave2)+(c.ata212?' · ATA '+c.ata212:'');
+  $('#charts').innerHTML='';
+  chart('Voda',s,[['pec','peč'],['kotel','kotel'],['bojler','bojler']],[[50,'50 °C'],[goals.pec,'peč največ']]);
+  chart('Sobi',s,[['soba1','soba 1'],['soba2','soba 2']],[[goals.soba1,'cilj 1'],[goals.soba2,'cilj 2']]);
+}
+function chart(title,s,series,lines){
+  const W=600,H=220,ml=34,mr=78,mt=12,mb=24,R=s.R,t0=s.start,t1=Math.max(s.end,t0+3600e3);
+  const pts=series.map(([k])=>R.map(r=>[tms(r.cas),num(r[k])]).filter(p=>p[1]!=null));
+  const all=pts.flat().map(p=>p[1]).concat(lines.map(l=>l[0]));if(!pts.some(p=>p.length)){return}
+  let lo=Math.floor(Math.min(...all)/5)*5,hi=Math.ceil(Math.max(...all)/5)*5;if(hi-lo<10)hi=lo+10;
+  const X=t=>ml+(t-t0)/(t1-t0)*(W-ml-mr),Y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+  const stepY=(hi-lo)>40?20:(hi-lo)>20?10:5;
+  let g='';for(let v=Math.ceil(lo/stepY)*stepY;v<=hi;v+=stepY)g+='<line class="grid" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  const hstep=(t1-t0)>6*3600e3?2*3600e3:3600e3;const d0=new Date(t0);d0.setMinutes(0,0,0);
+  for(let t=+d0+3600e3;t<=t1;t+=hstep){if(t<t0)continue;g+='<text class="ax" x="'+X(t)+'" y="'+(H-6)+'" text-anchor="middle">'+z2(new Date(t).getHours())+':00</text>'}
+  for(const [v,l] of lines)if(v>=lo&&v<=hi)g+='<line class="goal" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(ml+4)+'" y="'+(Y(v)-4)+'">'+l+'</text>';
+  let labs=[];
+  series.forEach(([k,l],i)=>{const p=pts[i];if(!p.length)return;const col='var(--s-'+k+')';
+    g+='<polyline fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+p.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')+'"/>';
+    g+=p.map(q=>'<circle cx="'+X(q[0]).toFixed(1)+'" cy="'+Y(q[1]).toFixed(1)+'" r="3.5" fill="'+col+'" stroke="var(--card)" stroke-width="2"/>').join('');
+    const e=p[p.length-1];labs.push({y:Y(e[1]),x:X(e[0]),t:l+' '+String(e[1]).replace('.',','),col})});
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<14)labs[i].y=labs[i-1].y+14;
+  for(const L of labs)g+='<text class="ax" x="'+(L.x+8)+'" y="'+(L.y+4)+'" style="fill:var(--ink)">'+L.t+'</text>';
+  const div=document.createElement('div');div.className='chart';
+  div.innerHTML='<h3>'+title+'</h3><div class="lg">'+series.map(([k,l])=>'<span><i style="background:var(--s-'+k+')"></i>'+l+'</span>').join('')+'</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title+': potek temperatur v seji">'+g+'<line class="cross" y1="'+mt+'" y2="'+(H-mb)+'" x1="-9" x2="-9"/><rect x="'+ml+'" y="0" width="'+(W-ml-mr)+'" height="'+H+'" fill="transparent"/></svg><div class="tip"></div>';
+  $('#charts').appendChild(div);
+  const svg=div.querySelector('svg'),cross=svg.querySelector('.cross'),tip=div.querySelector('.tip');
+  const move=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W;let best=null,bd=1e9;for(const r of R){const d=Math.abs(X(tms(r.cas))-x);if(d<bd){bd=d;best=r}}if(!best)return;
+    const cx=X(tms(best.cas));cross.setAttribute('x1',cx);cross.setAttribute('x2',cx);
+    tip.innerHTML='<b>'+hm(best.cas)+'</b> · '+(EVN[best.dogodek]||'')+'<br>'+series.map(([k,l])=>'<i style="background:var(--s-'+k+')"></i>'+l+' '+(best[k]===''?'–':String(best[k]).replace('.',',')+' °C')).join('<br>');
+    tip.style.opacity=1;const px=cx/W*b.width+16;tip.style.left=Math.min(px,b.width-tip.offsetWidth)+'px';tip.style.top='44px'};
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;cross.setAttribute('x1',-9);cross.setAttribute('x2',-9)});
+}
+function renderCmp(S){
+  const done=S.filter(s=>s.score!=null),box=$('#cmp');
+  if(done.length<2){box.innerHTML='<div class="empty">Primerjava se pokaže po dveh celih sejah z različnimi nastavitvami.</div>';return}
+  let h='';
+  const best=done.reduce((a,b)=>b.score<a.score?b:a);
+  h+='<div class="li"><b>Najboljša seja doslej</b><span>'+best.score+'</span><small>'+dlong(best.start)+' · '+TEST.filter(k=>best.cfg[k]!=='').map(k=>NAMES[k]+' '+fmtVal(k,best.cfg[k])).join(' · ')+'</small></div>';
+  for(const k of TEST){const g={};for(const s of done){const v=String(s.cfg[k]??'');(g[v]=g[v]||[]).push(s)}
+    const ks=Object.keys(g);if(ks.length<2)continue;
+    const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+    const parts=ks.sort((a,b)=>avg(g[a].map(s=>s.score))-avg(g[b].map(s=>s.score))).map(v=>fmtVal(k,v)+': '+avg(g[v].map(s=>s.score))+' (n='+g[v].length+')');
+    h+='<div class="li"><b>'+NAMES[k]+'</b><span>'+parts[0].split(':')[0]+' najbolje</span><small>'+parts.join(' · ')+'</small></div>'}
+  box.innerHTML=h;
+}
+function renderLog(){
+  const rs=rows().slice().reverse(),pend=pendingIds(),box=$('#log');
+  if(!rs.length){box.innerHTML='<div class="empty">Še ni odčitkov.</div>';return}
+  const F=(r,k)=>r[k]===''?null:String(r[k]).replace('.',',');
+  box.innerHTML='';let day='';
+  for(const r of rs.slice(0,150)){
+    const b=document.createElement('button');b.type='button';b.className='li';
+    const parts=[['peč','pec'],['kotel','kotel'],['bojler','bojler']].map(([l,k])=>F(r,k)&&l+' '+F(r,k)).filter(Boolean);
+    const sobi=(F(r,'soba1')||F(r,'soba2'))?'sobi '+(F(r,'soba1')||'–')+' / '+(F(r,'soba2')||'–'):'';
+    if(sobi)parts.push(sobi);if(r.k1_tece==='da')parts.push('krog 1 teče');if(r.restart==='da')parts.push('restart');
+    b.innerHTML='<b></b><span></span><small></small>';
+    b.querySelector('b').textContent=(EVN[r.dogodek]||r.dogodek||'Odčitek');
+    if(pend.has(r.id))b.querySelector('b').insertAdjacentHTML('beforeend','<span class="tag">čaka</span>');
+    b.querySelector('span').textContent=dshort(r.cas);
+    b.querySelector('small').textContent=(parts.join(' · ')||'–')+(r.opomba?' — '+r.opomba:'');
+    b.onclick=()=>edit(r.id);box.appendChild(b)}
+}
+let S=[],selS=null;
+function renderAll(){
+  S=sessions(rows());status();
+  renderReco(S);
+  const sel=$('#sess');const keep=sel.value;
+  sel.innerHTML=S.slice().reverse().map((s,i)=>'<option value="'+(S.length-1-i)+'">'+dlong(s.start)+' · '+hm(lt(new Date(s.start)))+'</option>').join('')||'<option>Ni sej</option>';
+  if(keep&&S[keep])sel.value=keep;
+  renderStats(S[+sel.value]||null);renderCmp(S);renderLog();
+}
+$('#sess').onchange=()=>renderStats(S[+$('#sess').value]||null);
+
+/* ---------- tabs ---------- */
+function showTab(n){for(const t of ['vnos','razlaga']){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos';if(location.hash!=='#'+n)history.replaceState(null,'','#'+n)}
+$('#t-vnos').onclick=()=>showTab('vnos');$('#t-razlaga').onclick=()=>showTab('razlaga');
+$('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=$('#t-vnos').getAttribute('aria-selected')==='true'?'razlaga':'vnos';showTab(n);$('#t-'+n).focus()}});
+
+/* ---------- settings dialog ---------- */
+const dlg=$('#dlg');
+function openDlg(){for(const k of ['owner','repo','branch','path','token'])$('#c-'+k).value=conn[k]||'';for(const k of ['soba1','soba2','pec','bojler'])$('#g-'+k).value=String(goals[k]).replace('.',',');$('#c-msg').textContent=ready()?'Povezano z '+conn.owner+'/'+conn.repo+'.':'';dlg.showModal()}
+$('#gear').onclick=openDlg;$('#dlgx').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{for(const k of ['soba1','soba2','pec','bojler']){const v=num($('#g-'+k).value);if(v!=null)goals[k]=v}LS.set('goals',goals);renderAll()});
+$('#c-save').onclick=async()=>{
+  for(const k of ['owner','repo','branch','path','token'])conn[k]=$('#c-'+k).value.trim();
+  conn.owner=conn.owner.replace(/^https?:\/\/github\.com\//,'').split('/')[0];conn.branch=conn.branch||'main';conn.path=conn.path||'odcitki.csv';
+  LS.set('conn',conn);const m=$('#c-msg');if(!ready()){m.textContent='Manjka lastnik, repo ali žeton.';status();return}
+  m.textContent='Preverjam …';
+  try{const r=await api('');if(!r.ok)throw new HttpErr(r.status);const j=await r.json();
+    m.textContent='Povezano z '+j.full_name+(j.private?' (zaseben).':' — POZOR: repo je javen, podatki bi bili vidni vsem.');
+    await sync();if(lastErr)m.textContent+=' Pisanje: '+lastErr+'.';else m.textContent+=' Pisanje deluje.'}
+  catch(e){m.textContent=e.status===401?'Žeton ni veljaven.':e.status===404?'Repo ni najden ali žeton nima dostopa do njega.':'Ni povezave z GitHubom.'}
+};
+$('#c-forget').onclick=()=>{conn.token='';LS.set('conn',conn);$('#c-token').value='';$('#c-msg').textContent='Žeton izbrisan iz telefona.';status()};
+$('#exp').onclick=()=>{const b=new Blob([toCSV(rows())],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='odcitki.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();const a=fromCSV(t);const have=new Set(rows().map(r=>r.cas+'|'+r.dogodek));let n=0;
+  const roman={'1':'I','2':'II','3':'III'},evmap=v=>/prih/i.test(v)?'prihod':/zak/i.test(v)?'zakuril':/drv|dodal/i.test(v)?'drva':'odcitek';
+  for(const o of a){if(!o.cas)continue;const r={};COLS.forEach(c=>r[c]=o[c]??'');
+    r.cas=String(o.cas).trim().replace(' ','T').slice(0,16);if(isNaN(tms(r.cas)))continue;r.dogodek=evmap(o.dogodek||'');
+    for(const k of ['grundfos','wilo','seltron'])if(roman[r[k]])r[k]=roman[r[k]];
+    for(const k of NUMS.concat(['glave1','glave2','ventil_pec','ventil_k2','poln_pred','poln_po'])){if(r[k]==='')continue;let v=String(r[k]).replace(',','.').replace('¼','.25').replace('½','.5').replace('¾','.75').replace('%','');const n=num(v);r[k]=n==null?'':String(n)}
+    for(const k of ['k1_tece','wilo_tece','restart']){const v=String(r[k]).toLowerCase();r[k]=/^(da|1|true|ja)$/.test(v)?'da':/^(ne|0|false)$/.test(v)?'ne':''}
+    if(have.has(r.cas+'|'+r.dogodek))continue;r.id=o.id||newId();queue.push({op:'put',row:r});n++}
+  LS.set('queue',queue);$('#imsg').textContent='Uvoženih '+n+' odčitkov.';e.target.value='';renderAll();sync()};
+
+/* ---------- boot ---------- */
+buildEntry();fillForm(null);
+$('#jump').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=$('#escroll');s.scrollTo({left:(s.scrollWidth-s.clientWidth)*b.dataset.x,behavior:'smooth'})};
+$('#bsave').onclick=save;$('#bcancel').onclick=()=>{editId=null;fillForm(null)};$('#bdel').onclick=del;
+$('#sync').onclick=()=>{if(!ready())openDlg();else sync()};
+showTab(location.hash==='#razlaga'?'razlaga':'vnos');
+renderAll();sync();
+addEventListener('online',sync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!whenTouched&&!editId)$('#when').value=lt(new Date());sync()}});
+setInterval(()=>{if(!whenTouched&&!editId&&document.activeElement!==$('#when'))$('#when').value=lt(new Date())},30000);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
