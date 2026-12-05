@@ -25,12 +25,12 @@ h1,h2{font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;font
 h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{margin-top:32px}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top>*{flex-shrink:0}.top h1{flex:1 0 auto;margin-right:auto}
-@media (max-width:600px){.top .pill{order:3;flex-basis:100%;justify-content:center}}
 .pill{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--mut);background:var(--card);border-radius:980px;padding:7px 14px;border:0;min-height:36px;cursor:pointer}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
 .pill.ok i{background:var(--green)}.pill.wait i{background:var(--orange)}.pill.err i{background:var(--red)}
 .gear{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--ink)}
 .gear svg{width:22px;height:22px}
+#sync.ok{color:var(--green)}#sync.wait{color:var(--orange)}#sync.err{color:var(--red)}#sync.idle{color:var(--mut)}
 .tabs{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill2);border-radius:12px;padding:3px;margin:20px 0 0;width:min(100%,560px)}
 .tabs button{all:unset;cursor:pointer;text-align:center;font-weight:600;font-size:15px;padding:8px 10px;border-radius:9px;color:var(--ink)}
 @media (max-width:420px){.tabs button{font-size:13px;padding:8px 4px}}
@@ -87,7 +87,7 @@ button.li:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:-4px 4px 0 0}
 .fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .fold>summary:focus-visible{outline:3px solid var(--orange)}
-.prose{padding:0 20px 18px;color:var(--mut);font-size:15px}.prose p{margin:0 0 10px}.prose b{color:var(--ink)}.prose h3{font-size:16px;color:var(--ink);margin:16px 0 6px}.prose ul,.prose ol{margin:0 0 6px;padding-left:1.2em}.prose li{margin-bottom:5px}
+.prose{padding:0 20px 18px;color:var(--mut);font-size:15px}.prose p{margin:0 0 10px}.prose b{color:var(--ink)}.prose a{color:var(--blue)}.prose h3{font-size:16px;color:var(--ink);margin:16px 0 6px}.prose ul,.prose ol{margin:0 0 6px;padding-left:1.2em}.prose li{margin-bottom:5px}
 .fold>.steps,.fold>.list{margin:0 12px 12px;background:none}
 .fold>.list{border-top:.5px solid var(--sep);margin:0 8px 8px;border-radius:0}
 /* simple entry form */
@@ -173,20 +173,19 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <header class="band">
   <div class="top">
     <h1>Kurilnica P18</h1>
-    <button type="button" class="pill" id="sync" title="Pošlji zdaj"><i></i><span>…</span></button>
+    <button type="button" class="gear" id="sync" aria-label="Shranjevanje" title="Shranjevanje"></button>
     <button type="button" class="gear" id="gear" aria-label="Nastavitve in povezava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="t-vnos" aria-controls="p-vnos" aria-selected="true">Vnos</button>
+    <button type="button" role="tab" id="t-sistem" aria-controls="p-sistem" aria-selected="false">Sistem</button>
     <button type="button" role="tab" id="t-rezultati" aria-controls="p-rezultati" aria-selected="false">Rezultati</button>
     <button type="button" role="tab" id="t-diagnostika" aria-controls="p-diagnostika" aria-selected="false">Diagnostika</button>
-    <button type="button" role="tab" id="t-sistem" aria-controls="p-sistem" aria-selected="false">Sistem</button>
   </div>
 </header>
 
 <main>
 <section class="band" id="p-vnos" role="tabpanel" aria-labelledby="t-vnos">
-  <div class="banner" id="nocon" hidden><b>Odčitki se zaenkrat hranijo samo v tem telefonu.</b> Za shranjevanje v skupno datoteko odpri stran prek QR kode.</div>
   <div class="panel">
     <div class="ehead">
       <div class="seg" id="ev" role="group" aria-label="Dogodek"></div>
@@ -217,10 +216,22 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </section>
 
 <section class="band" id="p-diagnostika" role="tabpanel" aria-labelledby="t-diagnostika" hidden>
-  <h2 class="h2s" style="margin-top:20px">Povezava in podatki</h2>
-  <div class="list" id="diag1"></div>
-  <h2>Zadnje stanje</h2>
+  <h2 class="h2s" style="margin-top:20px">Kaj naredim, če ne deluje</h2>
+  <details class="fold"><summary>Soba 2 se ne ogreje</summary><div class="prose"><ol><li>Poglej kotel: je nad 50 °C? Če ni, peč še ne daje dovolj toplote. Dodaj drva in počakaj.</li><li>Poglej, ali sta toplo cev in črpalka Seltron/Grundfos res topli in ali črpalka teče.</li><li>Odpri glave radiatorjev v sobi 2 (okoli 3¼) in zapri glave v sobi 1, da gre več toplote v sobo 2.</li><li>Če ni boljše, črpalko Grundfos prestavi za eno stopnjo višje (I → II).</li></ol></div></details>
+  <details class="fold"><summary>Kotel je topel, hiša pa ne</summary><div class="prose"><ol><li>Grundfos mora teči, ko je kotel nad približno 50 °C. Preveri, ali se cev za črpalko segreje.</li><li>Če ne teče, <b>restartaj Logamatic</b> (izklop in ponovni vklop) in počakaj nekaj minut.</li><li>Preveri na Logamaticu program: 22 °C od 00:00, vsak dan.</li><li>Če še vedno ne teče, pokliči serviserja.</li></ol></div></details>
+  <details class="fold"><summary>Peč se pregreva (nad 90 °C)</summary><div class="prose"><ol><li>Ne dodajaj drv.</li><li>Zmanjšaj ATA212 (npr. s 70 na 65), da loputa prej priprta zrak.</li><li>Odpri glave radiatorjev, da se toplota porabi.</li><li>Prestavi Grundfos za eno stopnjo višje: hiša vzame več toplote.</li></ol></div></details>
+  <details class="fold"><summary>Bojler je prevroč (nad 60 °C)</summary><div class="prose"><ol><li>Zmanjšaj črpalko Wilo za eno stopnjo (npr. II → I).</li><li>Zmanjšaj ATA212, da peč gori bolj umirjeno.</li><li>Odpri vroče pipe, da se bojler ohladi.</li></ol></div></details>
+  <details class="fold"><summary>Kopalnice so hladne</summary><div class="prose"><ol><li>Glavo radiatorja obrni na 2.</li><li>Seltron prestavi na II.</li><li>Preveri mešalni ventil (z motorjem): ali se premika in ali je cev nad njim topla.</li></ol></div></details>
+  <details class="fold"><summary>Kotel se ne segreva, čeprav peč gori</summary><div class="prose"><ol><li>Preveri ventil peči (motor »M«): ali se vrti in ali voda teče skozi peč.</li><li>Preveri Imit (nastavitve 40 / 65): ukazuje ventilu.</li><li>Preveri, ali je cev iz vrha peči topla. Če je hladna, voda skozi peč ne teče.</li></ol></div></details>
+  <details class="fold"><summary>Peč ne gori dobro</summary><div class="prose"><ol><li>Preveri ATA212: loputa zraka mora biti odprta, dokler peč ni vroča.</li><li>Drva naj bodo suha: vlažna slabo gorijo in dajo malo toplote.</li><li>Počisti pepel in preveri, da so vrata tesna.</li></ol></div></details>
+  <details class="fold"><summary>Aplikacija ne shranjuje</summary><div class="prose"><ol><li>Ikona ob zobniku: <b>zeleni oblak</b> pomeni shranjeno, <b>telefon</b> pomeni samo v tem telefonu.</li><li>Če je telefon, odpri stran prek QR kode (ta shrani povezavo v telefon).</li><li>Oranžen oblak: odčitki čakajo na signal in se pošljejo sami.</li><li>Rdeč oblak: pritisni nanj za novo pošiljanje; če ne gre, odpri QR kodo znova.</li></ol></div></details>
+  <p class="small" style="margin:10px 4px 0">Če iz sistema uhaja voda, vonjaš olje ali dim ali se kaj ne da ustaviti, izklopi kurjenje in pokliči serviserja.</p>
+  <h2>Priročniki</h2>
+  <div class="fold" style="padding:6px 20px 14px"><ul class="prose" style="padding-bottom:0"><li><a href="https://www.google.com/search?q=Buderus%20Logano%20G125%20navodila" target="_blank" rel="noopener">Buderus Logano G125 (kotel)</a></li><li><a href="https://www.google.com/search?q=Buderus%20Logano%20G201%20navodila" target="_blank" rel="noopener">Buderus Logano G201 (peč)</a></li><li><a href="https://www.google.com/search?q=Buderus%20Logamatic%202107%20navodila" target="_blank" rel="noopener">Logamatic 2107 (regulator)</a></li><li><a href="https://www.google.com/search?q=ATA212%20regulator%20vleka%20navodila" target="_blank" rel="noopener">ATA212 (regulator zraka)</a></li><li><a href="https://www.google.com/search?q=Imit%20regulator%20ventil%20navodila" target="_blank" rel="noopener">Imit (termostat)</a></li><li><a href="https://www.google.com/search?q=Wilo%20%C4%8Drpalka%20navodila" target="_blank" rel="noopener">Wilo (črpalka bojlerja)</a></li><li><a href="https://www.google.com/search?q=Grundfos%20%C4%8Drpalka%20navodila" target="_blank" rel="noopener">Grundfos (črpalka hiše)</a></li><li><a href="https://www.google.com/search?q=Seltron%20%C4%8Drpalka%20navodila" target="_blank" rel="noopener">Seltron (črpalka kopalnic)</a></li></ul><p class="small" style="margin:6px 0 0">Povezave odprejo iskanje po navodilih za posamezno napravo.</p></div>
+  <h2>Stanje podatkov</h2>
   <div class="list" id="diag2"></div>
+  <h2>Povezava</h2>
+  <div class="list" id="diag1"></div>
 </section>
 
 <section class="band" id="p-sistem" role="tabpanel" aria-labelledby="t-sistem" hidden>
@@ -437,14 +448,16 @@ async function sync(){
   }catch(e){lastErr=!navigator.onLine?'offline':(e.status===401?'Žeton ni veljaven':e.status===403?'Žeton nima pravice pisanja':e.status===404?'Repo ni najden':e.status?'GitHub: '+e.status:'Ni povezave')}
   syncing=false;status();renderAll();
 }
+const ICON_PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+const ICON_CLOUD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.4 9.2 4.9 4.9 0 0 0 7 19z"/></svg>';
 function status(){
-  const p=$('#sync'),s=p.querySelector('span');p.className='pill';
-  $('#nocon').hidden=ready();
-  if(!ready()){s.textContent=queue.length?'V telefonu: '+queue.length:'Samo v telefonu';p.classList.add(queue.length?'wait':'idle');return}
-  if(syncing){s.textContent='Pošiljam …';p.classList.add('wait');return}
-  if(queue.length){s.textContent=(lastErr==='offline'?'Brez signala · čaka ':'Čaka ')+queue.length;p.classList.add(lastErr&&lastErr!=='offline'?'err':'wait');if(lastErr&&lastErr!=='offline')s.textContent=lastErr+' · čaka '+queue.length;return}
-  if(lastErr&&lastErr!=='offline'){s.textContent=lastErr;p.classList.add('err');return}
-  s.textContent='Shranjeno v GitHub';p.classList.add('ok');
+  const p=$('#sync');let cls,txt,ic=ICON_CLOUD;
+  if(!ready()){cls=queue.length?'wait':'idle';ic=ICON_PHONE;txt='Odčitki so samo v tem telefonu'+(queue.length?' ('+queue.length+')':'')}
+  else if(syncing){cls='wait';txt='Pošiljam …'}
+  else if(queue.length){cls=lastErr&&lastErr!=='offline'?'err':'wait';txt=(lastErr&&lastErr!=='offline'?lastErr+' · ':lastErr==='offline'?'Brez signala · ':'')+'čaka na pošiljanje: '+queue.length}
+  else if(lastErr&&lastErr!=='offline'){cls='err';txt=lastErr}
+  else{cls='ok';txt='Shranjeno v oblak'}
+  p.className='gear '+cls;p.innerHTML=ic;p.title=txt;p.setAttribute('aria-label',txt);
 }
 
 /* ---------- time helpers ---------- */
@@ -664,7 +677,7 @@ function renderAll(){
 $('#sess').onchange=()=>renderStats(S[+$('#sess').value]||null);
 
 /* ---------- tabs ---------- */
-const TABS=['vnos','rezultati','diagnostika','sistem'];
+const TABS=['vnos','sistem','rezultati','diagnostika'];
 function showTab(n){for(const t of TABS){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos';if(n==='diagnostika')renderDiag()}
 TABS.forEach(t=>$('#t-'+t).onclick=()=>showTab(t));
 $('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TABS.findIndex(t=>$('#t-'+t).getAttribute('aria-selected')==='true');const n=TABS[(c+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];showTab(n);$('#t-'+n).focus()}});
@@ -709,7 +722,7 @@ $('#exp').onclick=()=>{const b=new Blob([toCSV(rows())],{type:'text/csv'});const
 /* ---------- boot ---------- */
 buildEntry();fillForm(null);
 $('#bsave').onclick=save;$('#bcancel').onclick=()=>{editId=null;fillForm(null)};$('#bdel').onclick=del;
-$('#sync').onclick=()=>{if(!ready())openDlg();else sync()};
+$('#sync').onclick=()=>{if(!ready())toast('Odčitki so samo v tem telefonu. Odpri stran prek QR kode.');else{sync();toast($('#sync').title)}};
 showTab(location.hash==='#sistem'?'sistem':'vnos');
 renderAll();sync();
 addEventListener('online',sync);
