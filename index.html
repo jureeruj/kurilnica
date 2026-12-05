@@ -437,8 +437,10 @@ const LS={get(k,d){try{const v=localStorage.getItem('k18:'+k);return v==null?d:J
 const DEF={owner:'jureeruj',repo:'kurilnica-podatki',branch:'main',path:'odcitki.csv',token:''};
 let conn=Object.assign({},DEF,LS.get('conn',{}));
 for(const k of ['owner','repo'])if(!conn[k])conn[k]=DEF[k];
-/* one-time setup link: …/#k=<token>  → saved on this phone, removed from the address bar */
-{const m=location.hash.match(/^#k=([A-Za-z0-9_]+)/);if(m){conn.token=m[1];LS.set('conn',conn);history.replaceState(null,'',location.pathname+location.search+'#vnos')}}
+/* setup link: …/#k=<token> → saved on this phone */
+{const m=location.hash.match(/^#k=([A-Za-z0-9_]+)/);if(m){conn.token=m[1];LS.set('conn',conn)}
+ /* keep the token in the address so »Add to Home Screen« (own storage on iPhone) carries it along */
+ else if(conn.token)history.replaceState(null,'',location.pathname+location.search+'#k='+conn.token)}
 let cache=LS.get('cache',[]), queue=LS.get('queue',[]);
 let cfg=Object.assign({},CFG0,LS.get('cfg',{}));
 let goals=Object.assign({soba1:14,soba2:21,pec:90,bojler:60},LS.get('goals',{}));
@@ -734,7 +736,7 @@ function renderAll(){
 $('#sess').onchange=()=>renderStats(S[+$('#sess').value]||null);
 
 /* ---------- tabs ---------- */
-function showTab(n){for(const t of ['vnos','razlaga']){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos';if(location.hash!=='#'+n)history.replaceState(null,'','#'+n)}
+function showTab(n){for(const t of ['vnos','razlaga']){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos';}
 $('#t-vnos').onclick=()=>showTab('vnos');$('#t-razlaga').onclick=()=>showTab('razlaga');
 $('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=$('#t-vnos').getAttribute('aria-selected')==='true'?'razlaga':'vnos';showTab(n);$('#t-'+n).focus()}});
 
