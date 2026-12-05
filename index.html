@@ -14,7 +14,7 @@
    LAYOUT: naslov, dva zavihka (Vnos / Razlaga), shema v beli kartici, pod njo priporočilo, seje in odčitki */
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);
 --sep:light-dark(#d2d2d7,#38383a);--fill:light-dark(#f2f2f4,#2c2c2e);--fill2:light-dark(#e5e5ea,#3a3a3c);--red:light-dark(#ff3b30,#ff453a);--blue:light-dark(#007aff,#0a84ff);--orange:light-dark(#ff9500,#ff9f0a);--green:light-dark(#34c759,#30d158);
---pipe:light-dark(#dcdce1,#3a3a3c);
+--pipe:light-dark(#e6e6eb,#2e2e30);
 --s-kotel:light-dark(#257de0,#338ced);--s-pec:light-dark(#f47230,#e76624);--s-bojler:light-dark(#00b894,#00a888);--s-soba1:light-dark(#008a17,#0aac23);--s-soba2:light-dark(#6a4ce2,#9887ef)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -41,6 +41,7 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 .dia.entry{min-width:960px}
 svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill:var(--ink)}
 .pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
+.quiet .valve{stroke:var(--mut);stroke-width:1.1;fill:var(--card)}.quiet line[stroke="var(--ink)"]{stroke:var(--mut)}.quiet .wire{stroke:var(--sep)}.quiet .off{stroke:var(--sep)}.quiet .bodyn{stroke:var(--fill2)}.quiet .doorn{stroke:var(--fill2)}
 .cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
 .pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
 .tt{font-size:17px;font-weight:600;letter-spacing:-.01em}.ts{font-size:13px;fill:var(--ink)!important}.tm{font-size:13px;fill:var(--mut)!important}.to{font-size:13px;font-weight:600;fill:var(--orange)!important}
@@ -191,24 +192,24 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <span class="editing" id="editing" hidden>Urejaš shranjen odčitek</span>
     </div>
     <div class="scroll" id="escroll"><div class="dia entry" id="entry"><svg viewBox="62 0 1258 746" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">
-<g transform="translate(0 86)"><line x1="448" y1="326" x2="1191" y2="326" class="pn" stroke-width="8" stroke-linecap="round"/>
-<polyline points="448,326 448,590 425,590" fill="none" class="pn" stroke-width="8" stroke-linejoin="round"/>
-<line x1="731" y1="180" x2="731" y2="326" class="pn" stroke-width="8"/>
-<line x1="961" y1="180" x2="961" y2="326" class="pn" stroke-width="8"/>
-<line x1="1191" y1="180" x2="1191" y2="326" class="pn" stroke-width="8"/>
-<line x1="520" y1="400" x2="520" y2="326" class="pn" stroke-width="8"/>
-<polyline points="850,326 850,600 686,600" fill="none" class="pn" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="1300,628 780,628 780,600" fill="none" class="pn" stroke-width="5" stroke-linejoin="round"/>
+<g class="quiet" transform="translate(0 86)"><line x1="448" y1="326" x2="1191" y2="326" class="pn" stroke-width="4" stroke-linecap="round"/>
+<polyline points="448,326 448,590 425,590" fill="none" class="pn" stroke-width="4" stroke-linejoin="round"/>
+<line x1="731" y1="180" x2="731" y2="326" class="pn" stroke-width="4"/>
+<line x1="961" y1="180" x2="961" y2="326" class="pn" stroke-width="4"/>
+<line x1="1191" y1="180" x2="1191" y2="326" class="pn" stroke-width="4"/>
+<line x1="520" y1="400" x2="520" y2="326" class="pn" stroke-width="4"/>
+<polyline points="850,326 850,600 686,600" fill="none" class="pn" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1300,628 780,628 780,600" fill="none" class="pn" stroke-width="3" stroke-linejoin="round"/>
 <g transform="rotate(90 780 614)"><path d="M771 607 L789 621 L789 607 L771 621 Z" class="valve"/><line x1="780" y1="614" x2="780" y2="600" stroke="var(--ink)" stroke-width="1.6"/><line x1="774" y1="600" x2="786" y2="600" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
 <g><path d="M1261 621 L1279 635 L1279 621 L1261 635 Z" class="valve"/><line x1="1270" y1="628" x2="1270" y2="614" stroke="var(--ink)" stroke-width="1.6"/><line x1="1264" y1="614" x2="1276" y2="614" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
 <path d="M838 314 L862 338 L862 314 L838 338 Z" class="valve"/>
 <rect x="862" y="336" width="22" height="18" rx="4" fill="var(--mut)"/>
 <polyline points="862,346 585,346 585,384" fill="none" class="wire"/><polyline points="585,346 318,346 318,398" fill="none" class="wire"/>
-<line x1="414" y1="300" x2="1239" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
-<line x1="560" y1="276" x2="560" y2="300" stroke="var(--sep)" stroke-width="5"/><circle cx="560" cy="232" r="44" class="bodyn"/>
-<line x1="779" y1="180" x2="779" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
-<line x1="1009" y1="180" x2="1009" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
-<line x1="1239" y1="180" x2="1239" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
+<line x1="414" y1="300" x2="1239" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
+<line x1="560" y1="276" x2="560" y2="300" stroke="var(--sep)" stroke-width="3"/><circle cx="560" cy="232" r="44" class="bodyn"/>
+<line x1="779" y1="180" x2="779" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
+<line x1="1009" y1="180" x2="1009" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
+<line x1="1239" y1="180" x2="1239" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
 <line x1="961" y1="264" x2="1009" y2="264" stroke="var(--sep)" stroke-width="3"/><path d="M997 252 L1021 276 L1021 252 L997 276 Z" class="valve"/>
 <path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
 <text x="124" y="566" text-anchor="middle" class="tm" style="font-size:13px">olje</text><path d="M166 587 H288" class="off"/>
@@ -410,7 +411,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   </div>
 </dialog>
 
-<script type="application/json" id="chips">{"X0": 62, "W": 1258, "H": 746, "chips": [["zunaj", 150, 70, "num", "zunaj", ""], ["bojler", 710, 110, "num", "bojler", "big"], ["bojl_rdec", 710, 170, "num", "rdeča", "r"], ["bojl_moder", 800, 170, "num", "modra", "b"], ["k2_rdec", 940, 110, "num", "rdeča", "r"], ["k2_moder", 1030, 110, "num", "modra", "b"], ["glave_k", 940, 170, "sel", "glava", "set"], ["soba1", 1170, 110, "num", "soba 1", "big"], ["soba2", 1260, 110, "num", "soba 2", "big"], ["glave1", 1170, 170, "sel", "glave 1", "set"], ["glave2", 1260, 170, "sel", "glave 2", "set"], ["k1_rdec", 1170, 230, "num", "rdeča", "r"], ["k1_moder", 1260, 230, "num", "modra", "b"], ["wilo_tece", 779, 308, "pump", "Wilo", ""], ["wilo", 852, 308, "sel", "Wilo", "set"], ["seltron_tece", 1009, 308, "pump", "Seltron", ""], ["seltron", 1082, 308, "sel", "Seltron", "set"], ["k1_tece", 1239, 308, "pump", "Grundfos", ""], ["grundfos", 1166, 308, "sel", "Grundfos", "set"], ["ventil_k2", 1080, 368, "sel", "mešalni", "clk"], ["kotel", 317.5, 586, "num", "kotel", "big"], ["restart", 317.5, 648, "tog", "restart", ""], ["pec", 578, 586, "num", "peč", "big"], ["poln_pred", 538, 664, "sel", "drva pred", "sm"], ["poln_po", 618, 664, "sel", "drva po", "sm"], ["ventil_pec", 930, 478, "sel", "ventil peči", "clk"], ["ata212", 780, 560, "num", "ATA212", "set"], ["imit_l", 749, 622, "num", "Imit L", "setsm"], ["imit_r", 811, 622, "num", "Imit D", "setsm"]]}</script>
+<script type="application/json" id="chips">{"X0": 62, "W": 1258, "H": 746, "chips": [["zunaj", 150, 70, "num", "zunaj", ""], ["bojler", 710, 170, "num", "bojler", "big"], ["bojl_rdec", 710, 110, "num", "rdeča", "r"], ["bojl_moder", 800, 110, "num", "modra", "b"], ["k2_rdec", 940, 110, "num", "rdeča", "r"], ["k2_moder", 1030, 110, "num", "modra", "b"], ["glave_k", 940, 170, "sel", "glava", "set"], ["soba1", 1170, 170, "num", "soba 1", "big"], ["soba2", 1260, 170, "num", "soba 2", "big"], ["glave1", 1170, 230, "sel", "glave 1", "set"], ["glave2", 1260, 230, "sel", "glave 2", "set"], ["k1_rdec", 1170, 110, "num", "rdeča", "r"], ["k1_moder", 1260, 110, "num", "modra", "b"], ["wilo_tece", 779, 308, "pump", "Wilo", ""], ["wilo", 852, 308, "sel", "Wilo", "set"], ["seltron_tece", 1009, 308, "pump", "Seltron", ""], ["seltron", 1082, 308, "sel", "Seltron", "set"], ["k1_tece", 1239, 308, "pump", "Grundfos", ""], ["grundfos", 1166, 308, "sel", "Grundfos", "set"], ["ventil_k2", 1080, 368, "sel", "mešalni", "clk"], ["kotel", 317.5, 586, "num", "kotel", "big"], ["restart", 317.5, 648, "tog", "restart", ""], ["pec", 578, 586, "num", "peč", "big"], ["poln_pred", 538, 664, "sel", "drva pred", "sm"], ["poln_po", 618, 664, "sel", "drva po", "sm"], ["ventil_pec", 930, 478, "sel", "ventil peči", "clk"], ["ata212", 780, 560, "num", "ATA212", "set"], ["imit_l", 749, 622, "num", "Imit L", "setsm"], ["imit_r", 811, 622, "num", "Imit D", "setsm"]]}</script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

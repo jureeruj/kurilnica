@@ -1,22 +1,22 @@
 <svg viewBox="62 0 1258 746" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">
-<g transform="translate(0 86)"><line x1="448" y1="326" x2="1191" y2="326" class="pn" stroke-width="8" stroke-linecap="round"/>
-<polyline points="448,326 448,590 425,590" fill="none" class="pn" stroke-width="8" stroke-linejoin="round"/>
-<line x1="731" y1="180" x2="731" y2="326" class="pn" stroke-width="8"/>
-<line x1="961" y1="180" x2="961" y2="326" class="pn" stroke-width="8"/>
-<line x1="1191" y1="180" x2="1191" y2="326" class="pn" stroke-width="8"/>
-<line x1="520" y1="400" x2="520" y2="326" class="pn" stroke-width="8"/>
-<polyline points="850,326 850,600 686,600" fill="none" class="pn" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="1300,628 780,628 780,600" fill="none" class="pn" stroke-width="5" stroke-linejoin="round"/>
+<g class="quiet" transform="translate(0 86)"><line x1="448" y1="326" x2="1191" y2="326" class="pn" stroke-width="4" stroke-linecap="round"/>
+<polyline points="448,326 448,590 425,590" fill="none" class="pn" stroke-width="4" stroke-linejoin="round"/>
+<line x1="731" y1="180" x2="731" y2="326" class="pn" stroke-width="4"/>
+<line x1="961" y1="180" x2="961" y2="326" class="pn" stroke-width="4"/>
+<line x1="1191" y1="180" x2="1191" y2="326" class="pn" stroke-width="4"/>
+<line x1="520" y1="400" x2="520" y2="326" class="pn" stroke-width="4"/>
+<polyline points="850,326 850,600 686,600" fill="none" class="pn" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1300,628 780,628 780,600" fill="none" class="pn" stroke-width="3" stroke-linejoin="round"/>
 <g transform="rotate(90 780 614)"><path d="M771 607 L789 621 L789 607 L771 621 Z" class="valve"/><line x1="780" y1="614" x2="780" y2="600" stroke="var(--ink)" stroke-width="1.6"/><line x1="774" y1="600" x2="786" y2="600" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
 <g><path d="M1261 621 L1279 635 L1279 621 L1261 635 Z" class="valve"/><line x1="1270" y1="628" x2="1270" y2="614" stroke="var(--ink)" stroke-width="1.6"/><line x1="1264" y1="614" x2="1276" y2="614" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
 <path d="M838 314 L862 338 L862 314 L838 338 Z" class="valve"/>
 <rect x="862" y="336" width="22" height="18" rx="4" fill="var(--mut)"/>
 <polyline points="862,346 585,346 585,384" fill="none" class="wire"/><polyline points="585,346 318,346 318,398" fill="none" class="wire"/>
-<line x1="414" y1="300" x2="1239" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
-<line x1="560" y1="276" x2="560" y2="300" stroke="var(--sep)" stroke-width="5"/><circle cx="560" cy="232" r="44" class="bodyn"/>
-<line x1="779" y1="180" x2="779" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
-<line x1="1009" y1="180" x2="1009" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
-<line x1="1239" y1="180" x2="1239" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
+<line x1="414" y1="300" x2="1239" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
+<line x1="560" y1="276" x2="560" y2="300" stroke="var(--sep)" stroke-width="3"/><circle cx="560" cy="232" r="44" class="bodyn"/>
+<line x1="779" y1="180" x2="779" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
+<line x1="1009" y1="180" x2="1009" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
+<line x1="1239" y1="180" x2="1239" y2="300" class="pn" stroke-width="4" stroke-linecap="round"/>
 <line x1="961" y1="264" x2="1009" y2="264" stroke="var(--sep)" stroke-width="3"/><path d="M997 252 L1021 276 L1021 252 L997 276 Z" class="valve"/>
 <path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
 <text x="124" y="566" text-anchor="middle" class="tm" style="font-size:13px">olje</text><path d="M166 587 H288" class="off"/>

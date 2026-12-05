@@ -18,22 +18,22 @@ cx=[(660,'drop','Bojler'),(890,'rad','Kopalnice'),(1120,'house','Hiša')]
 X0=62;VW=W-X0;v=[f'<svg viewBox="{X0} 0 {VW} {H}" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">']
 low=[]
 P='class="pn"'
-low.append(f'<line x1="448" y1="{BLY}" x2="1191" y2="{BLY}" {P} stroke-width="8" stroke-linecap="round"/>')
-low.append(f'<polyline points="448,{BLY} 448,590 425,590" fill="none" {P} stroke-width="8" stroke-linejoin="round"/>')
+low.append(f'<line x1="448" y1="{BLY}" x2="1191" y2="{BLY}" {P} stroke-width="4" stroke-linecap="round"/>')
+low.append(f'<polyline points="448,{BLY} 448,590 425,590" fill="none" {P} stroke-width="4" stroke-linejoin="round"/>')
 for x,*_ in cx:
-    c=x+CW//2; low.append(f'<line x1="{c-24}" y1="180" x2="{c-24}" y2="{BLY}" {P} stroke-width="8"/>')
-low.append(f'<line x1="520" y1="400" x2="520" y2="{BLY}" {P} stroke-width="8"/>')
-low.append(f'<polyline points="850,{BLY} 850,600 686,600" fill="none" {P} stroke-width="6" stroke-linejoin="round"/>')
-low.append(f'<polyline points="1300,628 780,628 780,600" fill="none" {P} stroke-width="5" stroke-linejoin="round"/>')
+    c=x+CW//2; low.append(f'<line x1="{c-24}" y1="180" x2="{c-24}" y2="{BLY}" {P} stroke-width="4"/>')
+low.append(f'<line x1="520" y1="400" x2="520" y2="{BLY}" {P} stroke-width="4"/>')
+low.append(f'<polyline points="850,{BLY} 850,600 686,600" fill="none" {P} stroke-width="3" stroke-linejoin="round"/>')
+low.append(f'<polyline points="1300,628 780,628 780,600" fill="none" {P} stroke-width="3" stroke-linejoin="round"/>')
 low.append(gate(780,614,True)); low.append(gate(1270,628))
 low.append(f'<path d="M838 {BLY-12} L862 {BLY+12} L862 {BLY-12} L838 {BLY+12} Z" class="valve"/>')
 low.append('<rect x="862" y="336" width="22" height="18" rx="4" fill="var(--mut)"/>')
 low.append('<polyline points="862,346 585,346 585,384" fill="none" class="wire"/><polyline points="585,346 318,346 318,398" fill="none" class="wire"/>')
-low.append(f'<line x1="414" y1="{RY}" x2="1239" y2="{RY}" {P} stroke-width="8" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="{RY}" {P} stroke-width="8" stroke-linecap="round"/>')
-low.append(f'<line x1="560" y1="276" x2="560" y2="{RY}" stroke="var(--sep)" stroke-width="5"/><circle cx="560" cy="232" r="44" class="bodyn"/>')
+low.append(f'<line x1="414" y1="{RY}" x2="1239" y2="{RY}" {P} stroke-width="4" stroke-linecap="round"/><line x1="414" y1="440" x2="414" y2="{RY}" {P} stroke-width="4" stroke-linecap="round"/>')
+low.append(f'<line x1="560" y1="276" x2="560" y2="{RY}" stroke="var(--sep)" stroke-width="3"/><circle cx="560" cy="232" r="44" class="bodyn"/>')
 for x,*_ in cx:
     c=x+CW//2
-    low.append(f'<line x1="{c+24}" y1="180" x2="{c+24}" y2="{RY}" {P} stroke-width="8" stroke-linecap="round"/>')
+    low.append(f'<line x1="{c+24}" y1="180" x2="{c+24}" y2="{RY}" {P} stroke-width="4" stroke-linecap="round"/>')
 low.append(f'<line x1="961" y1="264" x2="1009" y2="264" stroke="var(--sep)" stroke-width="3"/><path d="M997 252 L1021 276 L1021 252 L997 276 Z" class="valve"/>')
 low.append('''<path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
 <text x="124" y="566" text-anchor="middle" class="tm" style="font-size:13px">olje</text><path d="M166 587 H288" class="off"/>''')
@@ -50,7 +50,7 @@ low.append('''<rect x="466" y="400" width="224" height="14" rx="3" class="bodyn"
 <rect x="642" y="384" width="22" height="16" rx="3" fill="var(--mut)"/><circle cx="653" cy="380" r="10" fill="var(--mut)"/>
 <polyline points="663,382 706,392 706,609 628,609" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="2 3"/>
 <rect x="566" y="384" width="38" height="16" rx="4" fill="var(--mut)"/><text x="585" y="396" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--card)">Imit</text>''')
-v.append(f'<g transform="translate(0 {DY})">'+'\n'.join(low)+'</g>')
+v.append(f'<g class="quiet" transform="translate(0 {DY})">'+'\n'.join(low)+'</g>')
 for x,ic,t in cx:
     v.append(f'<rect x="{x}" y="{TY}" width="{CW}" height="{CH}" rx="18" class="cardv"/>')
     v.append(f'<rect x="{x+16}" y="{TY+14}" width="28" height="28" rx="8" fill="var(--mut)"/><g transform="translate({x+30} {TY+28}) scale(.78)">{G[ic]}</g>')
@@ -64,14 +64,14 @@ L=lambda y:y+DY
 chips=[
  ('zunaj',150,70,'num','zunaj',''),
  # bojler card
- ('bojler',710,110,'num','bojler','big'), ('bojl_rdec',710,170,'num','rdeča','r'), ('bojl_moder',800,170,'num','modra','b'),
+ ('bojler',710,170,'num','bojler','big'), ('bojl_rdec',710,110,'num','rdeča','r'), ('bojl_moder',800,110,'num','modra','b'),
  # krog 2
  ('k2_rdec',940,110,'num','rdeča','r'), ('k2_moder',1030,110,'num','modra','b'),
  ('glave_k',940,170,'sel','glava','set'),
  # krog 1
- ('soba1',1170,110,'num','soba 1','big'), ('soba2',1260,110,'num','soba 2','big'),
- ('glave1',1170,170,'sel','glave 1','set'), ('glave2',1260,170,'sel','glave 2','set'),
- ('k1_rdec',1170,230,'num','rdeča','r'), ('k1_moder',1260,230,'num','modra','b'),
+ ('soba1',1170,170,'num','soba 1','big'), ('soba2',1260,170,'num','soba 2','big'),
+ ('glave1',1170,230,'sel','glave 1','set'), ('glave2',1260,230,'sel','glave 2','set'),
+ ('k1_rdec',1170,110,'num','rdeča','r'), ('k1_moder',1260,110,'num','modra','b'),
  # pumps
  ('wilo_tece',779,L(222),'pump','Wilo',''), ('wilo',852,L(222),'sel','Wilo','set'),
  ('seltron_tece',1009,L(222),'pump','Seltron',''), ('seltron',1082,L(222),'sel','Seltron','set'),

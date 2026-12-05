@@ -14,7 +14,7 @@
    LAYOUT: naslov, dva zavihka (Vnos / Razlaga), shema v beli kartici, pod njo priporočilo, seje in odčitki */
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);
 --sep:light-dark(#d2d2d7,#38383a);--fill:light-dark(#f2f2f4,#2c2c2e);--fill2:light-dark(#e5e5ea,#3a3a3c);--red:light-dark(#ff3b30,#ff453a);--blue:light-dark(#007aff,#0a84ff);--orange:light-dark(#ff9500,#ff9f0a);--green:light-dark(#34c759,#30d158);
---pipe:light-dark(#dcdce1,#3a3a3c);
+--pipe:light-dark(#e6e6eb,#2e2e30);
 --s-kotel:light-dark(#257de0,#338ced);--s-pec:light-dark(#f47230,#e76624);--s-bojler:light-dark(#00b894,#00a888);--s-soba1:light-dark(#008a17,#0aac23);--s-soba2:light-dark(#6a4ce2,#9887ef)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -41,6 +41,7 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 .dia.entry{min-width:960px}
 svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill:var(--ink)}
 .pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
+.quiet .valve{stroke:var(--mut);stroke-width:1.1;fill:var(--card)}.quiet line[stroke="var(--ink)"]{stroke:var(--mut)}.quiet .wire{stroke:var(--sep)}.quiet .off{stroke:var(--sep)}.quiet .bodyn{stroke:var(--fill2)}.quiet .doorn{stroke:var(--fill2)}
 .cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
 .pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
 .tt{font-size:17px;font-weight:600;letter-spacing:-.01em}.ts{font-size:13px;fill:var(--ink)!important}.tm{font-size:13px;fill:var(--mut)!important}.to{font-size:13px;font-weight:600;fill:var(--orange)!important}
