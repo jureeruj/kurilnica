@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Kurilnica P18 · QR</title>
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--mut:#6e6e73;--sep:#d2d2d7;--fill:#f2f2f4;--blue:#007aff;--orange:#ff9500;--red:#ff3b30}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:var(--ink);font:17px/1.45 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.ctl{display:grid;gap:12px;margin-bottom:22px}
+.ctl p{margin:0;color:var(--mut);font-size:15px}
+.warn{background:#fff4e5;border-radius:14px;padding:12px 16px;font-size:15px;color:#7a4b00}
+input{font:16px -apple-system,Inter,system-ui,sans-serif;background:#fff;border:1px solid var(--sep);border-radius:12px;padding:12px 14px;width:100%}
+button{font:600 17px -apple-system,Inter,system-ui,sans-serif;min-height:50px;padding:12px 26px;border-radius:14px;border:0;background:var(--blue);color:#fff;cursor:pointer;justify-self:start}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sheet{background:#fff;border-radius:22px;padding:34px 30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.sheet h1{grid-column:1/-1;margin:0;font-size:34px;letter-spacing:-.02em;line-height:1.05}
+.q{display:grid;gap:10px;align-content:start;justify-items:center;text-align:center}
+.q svg{width:100%;max-width:260px;height:auto;display:block}
+.q b{font-size:19px}
+.q small{color:var(--mut);font-size:14px;max-width:30ch}
+.q.off{opacity:.25}
+.foot{grid-column:1/-1;color:var(--mut);font-size:13px;border-top:1px solid var(--sep);padding-top:12px}
+@media (max-width:560px){.sheet{grid-template-columns:1fr}}
+@media print{body{background:#fff}.ctl{display:none}.wrap{padding:0;max-width:none}.sheet{box-shadow:none;padding:10mm}.q svg{max-width:70mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctl">
+    <p id="state"></p>
+    <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Prilepi žeton (github_pat_…)" hidden>
+    <div class="warn">Kdor skenira kodo za prijavo, lahko vpisuje odčitke v tvoj repo s podatki (do drugih repov nima dostopa). List obesi v kurilnici, ne na javno mesto. Če ga izgubiš, žeton na GitHubu izbriši in naredi novega.</div>
+    <button type="button" id="print">Natisni</button>
+  </div>
+  <div class="sheet">
+    <h1>Kurilnica P18</h1>
+    <div class="q" id="q1"><b>Prijava</b><small>Enkrat na novem telefonu: skeniraj, odpri, nato dodaj na domači zaslon.</small></div>
+    <div class="q" id="q2"><b>Vnos odčitkov</b><small>Za telefon, ki je že prijavljen.</small></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+<script src="qrcode.js"></script>
+<script>
+"use strict";
+const base=new URL('./',location.href).href;
+function draw(id,text){
+  const box=document.getElementById(id);const old=box.querySelector('svg');if(old)old.remove();
+  const q=qrcode(0,'M');q.addData(text);q.make();
+  box.insertAdjacentHTML('afterbegin',q.createSvgTag({cellSize:4,margin:2,scalable:true}));
+  box.querySelector('svg').setAttribute('role','img');box.querySelector('svg').setAttribute('aria-label','QR koda');
+}
+let token='';try{token=(JSON.parse(localStorage.getItem('k18:conn')||'{}').token)||''}catch(e){}
+const tok=document.getElementById('tok'),state=document.getElementById('state');
+function render(){
+  const t=(token||tok.value.trim());
+  if(t){draw('q1',base+'#k='+t);document.getElementById('q1').classList.remove('off');state.textContent=token?'Žeton je vzet iz tega telefona.':'Koda za prijavo je pripravljena.'}
+  else{draw('q1',base);document.getElementById('q1').classList.add('off');state.textContent='Ta telefon še nima žetona. Prilepi ga spodaj; ostane samo na tej strani in se nikamor ne pošlje.'}
+  tok.hidden=!!token;
+}
+draw('q2',base);
+document.getElementById('foot').textContent=base.replace(/^https?:\/\//,'');
+tok.addEventListener('input',render);
+document.getElementById('print').onclick=()=>print();
+render();
+</script>
+</body>
+</html>
