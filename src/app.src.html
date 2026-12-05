@@ -266,16 +266,16 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const COLS=['id','cas','dogodek','pec','kotel','k1_tece','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','poln_pred','poln_po','ventil_pec','ventil_k2','restart','k2_rdec','k2_moder','wilo_tece','seltron_tece','bojl_rdec','bojl_moder','ata212','imit_l','imit_r','grundfos','wilo','seltron','seltron_t','glave1','glave2','program','mesalni','opomba'];
-const CFG=['ata212','imit_l','imit_r','grundfos','wilo','seltron','seltron_t','glave1','glave2','program','mesalni'];
-const CFG0={ata212:'',imit_l:'40',imit_r:'65',grundfos:'I',wilo:'I',seltron:'I',seltron_t:'22',glave1:'1.5',glave2:'3.25',program:'moj 22',mesalni:'auto'};
-const NUMS=['pec','kotel','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','k2_rdec','k2_moder','bojl_rdec','bojl_moder','ata212','imit_l','imit_r','seltron_t'];
+const COLS=['id','cas','dogodek','pec','kotel','k1_tece','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','poln_pred','poln_po','ventil_pec','ventil_k2','restart','k2_rdec','k2_moder','wilo_tece','seltron_tece','bojl_rdec','bojl_moder','ata212','imit_l','imit_r','grundfos','wilo','seltron','glave_k','glave1','glave2','program','opomba'];
+const CFG=['ata212','imit_l','imit_r','grundfos','wilo','seltron','glave_k','glave1','glave2','program'];
+const CFG0={ata212:'70',imit_l:'40',imit_r:'65',grundfos:'I',wilo:'I',seltron:'I',glave_k:'1',glave1:'1.5',glave2:'3.25',program:'moj 22'};
+const NUMS=['pec','kotel','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','k2_rdec','k2_moder','bojl_rdec','bojl_moder','ata212','imit_l','imit_r'];
 const EV=[['prihod','Prihod'],['zakuril','Zakuril'],['drva','Drva'],['odcitek','Odčitek']];
 const EVN=Object.fromEntries(EV);
-const NAMES={pec:'peč',kotel:'kotel',bojler:'bojler',soba1:'soba 1',soba2:'soba 2',zunaj:'zunaj',grundfos:'Grundfos',wilo:'Wilo',seltron:'Seltron',seltron_t:'kopalnice',glave1:'glave soba 1',glave2:'glave soba 2',ata212:'ATA212',imit_l:'Imit levi',imit_r:'Imit desni',mesalni:'regulator kopalnic',program:'program',ventil_pec:'ventil peči'};
+const NAMES={pec:'peč',kotel:'kotel',bojler:'bojler',soba1:'soba 1',soba2:'soba 2',zunaj:'zunaj',grundfos:'Grundfos',wilo:'Wilo',seltron:'Seltron',glave_k:'glava kopalnice',glave1:'glave soba 1',glave2:'glave soba 2',ata212:'ATA212',imit_l:'Imit levi',imit_r:'Imit desni',program:'program',ventil_pec:'ventil peči'};
 const rng=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(+x.toFixed(2));return o};
-const OPT={stage:['I','II','III'],glave:rng(1,5,.25),clock:rng(.5,12,.5),poln:[0,25,50,75,100],mesalni:['auto','ročno']};
-const OK={grundfos:'stage',wilo:'stage',seltron:'stage',glave1:'glave',glave2:'glave',ventil_pec:'clock',ventil_k2:'clock',poln_pred:'poln',poln_po:'poln',mesalni:'mesalni'};
+const OPT={stage:['I','II','III'],glave:rng(1,5,.25),clock:rng(.5,12,.5),poln:[0,25,50,75,100]};
+const OK={grundfos:'stage',wilo:'stage',seltron:'stage',glave1:'glave',glave2:'glave',glave_k:'glave',ventil_pec:'clock',ventil_k2:'clock',poln_pred:'poln',poln_po:'poln'};
 const frac=v=>{v=+v;const w=Math.floor(v),f=Math.round((v-w)*4);return (w||'')+(['','¼','½','¾'][f]||'')||'0'};
 const half=v=>{v=+v;const w=Math.floor(v);return (v-w>=.5?(w||'')+'½':String(w))};
 function fmtOpt(kind,v){if(v===''||v==null)return '–';if(kind==='glave')return frac(v);if(kind==='clock')return half(v);if(kind==='poln')return v+'%';return String(v)}
@@ -468,7 +468,7 @@ function analyse(R){
     m.score=Math.round(sc)}
   return m;
 }
-const TEST=['grundfos','wilo','seltron','glave1','glave2','ata212','imit_l','imit_r','seltron_t','mesalni'];
+const TEST=['grundfos','wilo','seltron','glave1','glave2','ata212','imit_l','imit_r','glave_k'];
 const sameCfg=(a,b)=>TEST.every(k=>String(a[k]??'')===String(b[k]??''));
 function stepOpt(k,v,d){const kd=OK[k];if(kd){const o=OPT[kd].map(String),i=o.indexOf(String(v));const j=i+d;return i<0||j<0||j>=o.length?null:o[j]}
   const n=num(v);return n==null?null:String(n+d*5)}

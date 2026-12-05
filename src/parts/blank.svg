@@ -1,4 +1,4 @@
-<svg viewBox="80 0 1240 746" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">
+<svg viewBox="62 0 1258 746" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">
 <g transform="translate(0 86)"><line x1="448" y1="326" x2="1191" y2="326" class="pn" stroke-width="8" stroke-linecap="round"/>
 <polyline points="448,326 448,590 425,590" fill="none" class="pn" stroke-width="8" stroke-linejoin="round"/>
 <line x1="731" y1="180" x2="731" y2="326" class="pn" stroke-width="8"/>
@@ -18,8 +18,8 @@
 <line x1="1009" y1="180" x2="1009" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
 <line x1="1239" y1="180" x2="1239" y2="300" class="pn" stroke-width="8" stroke-linecap="round"/>
 <line x1="961" y1="264" x2="1009" y2="264" stroke="var(--sep)" stroke-width="3"/><path d="M997 252 L1021 276 L1021 252 L997 276 Z" class="valve"/>
-<path d="M92 540 A32 9 0 0 1 156 540 V610 A32 9 0 0 1 92 610 Z" class="off"/><path d="M92 540 A32 9 0 0 0 156 540" class="off"/>
-<text x="124" y="580" text-anchor="middle" class="tm" style="font-size:12px">olje</text><path d="M156 587 H288" class="off"/>
+<path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
+<text x="124" y="566" text-anchor="middle" class="tm" style="font-size:13px">olje</text><path d="M166 587 H288" class="off"/>
 <path d="M210 620 V470 Q210 430 252 430 H383 Q425 430 425 470 V620 Z" class="bodyn"/>
 <path d="M236 430 L244 398 H392 L400 430 Z" class="bodyn"/>
 <text x="318" y="420" text-anchor="middle" class="tm" style="font-size:12px;font-weight:600">Logamatic</text>

@@ -15,7 +15,7 @@ open('site/parts/full.svg','w').write(full)
 # ---------- blank (entry) schema ----------
 W,H0=1320,660; TY,CW=30,190; DY=86; CH=150+DY; RY,BLY=300,326; H=H0+DY
 cx=[(660,'drop','Bojler'),(890,'rad','Kopalnice'),(1120,'house','Hiša')]
-X0=80;VW=W-X0;v=[f'<svg viewBox="{X0} 0 {VW} {H}" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">']
+X0=62;VW=W-X0;v=[f'<svg viewBox="{X0} 0 {VW} {H}" role="img" aria-label="Prazna shema kurilnice za vnos odčitkov: polja so postavljena na mesta termometrov in nastavitev.">']
 low=[]
 P='class="pn"'
 low.append(f'<line x1="448" y1="{BLY}" x2="1191" y2="{BLY}" {P} stroke-width="8" stroke-linecap="round"/>')
@@ -35,8 +35,8 @@ for x,*_ in cx:
     c=x+CW//2
     low.append(f'<line x1="{c+24}" y1="180" x2="{c+24}" y2="{RY}" {P} stroke-width="8" stroke-linecap="round"/>')
 low.append(f'<line x1="961" y1="264" x2="1009" y2="264" stroke="var(--sep)" stroke-width="3"/><path d="M997 252 L1021 276 L1021 252 L997 276 Z" class="valve"/>')
-low.append('''<path d="M92 540 A32 9 0 0 1 156 540 V610 A32 9 0 0 1 92 610 Z" class="off"/><path d="M92 540 A32 9 0 0 0 156 540" class="off"/>
-<text x="124" y="580" text-anchor="middle" class="tm" style="font-size:12px">olje</text><path d="M156 587 H288" class="off"/>''')
+low.append('''<path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
+<text x="124" y="566" text-anchor="middle" class="tm" style="font-size:13px">olje</text><path d="M166 587 H288" class="off"/>''')
 low.append('''<path d="M210 620 V470 Q210 430 252 430 H383 Q425 430 425 470 V620 Z" class="bodyn"/>
 <path d="M236 430 L244 398 H392 L400 430 Z" class="bodyn"/>
 <text x="318" y="420" text-anchor="middle" class="tm" style="font-size:12px;font-weight:600">Logamatic</text>
@@ -67,7 +67,7 @@ chips=[
  ('bojler',710,110,'num','bojler','big'), ('bojl_rdec',710,170,'num','rdeča','r'), ('bojl_moder',800,170,'num','modra','b'),
  # krog 2
  ('k2_rdec',940,110,'num','rdeča','r'), ('k2_moder',1030,110,'num','modra','b'),
- ('seltron_t',940,170,'num','kopalnice','set'),('mesalni',1030,170,'sel','regulator','set'),
+ ('glave_k',940,170,'sel','glava','set'),
  # krog 1
  ('soba1',1170,110,'num','soba 1','big'), ('soba2',1260,110,'num','soba 2','big'),
  ('glave1',1170,170,'sel','glave 1','set'), ('glave2',1260,170,'sel','glave 2','set'),
