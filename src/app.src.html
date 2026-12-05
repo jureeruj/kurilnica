@@ -39,7 +39,7 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .dia{min-width:1200px;position:relative}.dia svg{display:block;width:100%;height:auto}
 svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill:var(--ink)}
-.pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
+.mx{stroke:var(--orange)}.pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
 .quiet .valve{stroke:var(--mut);stroke-width:1.1;fill:var(--card)}.quiet line[stroke="var(--ink)"]{stroke:var(--mut)}.quiet .wire{stroke:var(--sep)}.quiet .off{stroke:var(--sep)}.quiet .bodyn{stroke:var(--fill2)}.quiet .doorn{stroke:var(--fill2)}
 .cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
 .pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
@@ -79,6 +79,14 @@ button.li:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .seg button:focus-visible{outline:3px solid var(--orange)}
 .when{font:500 16px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--fill);border:0;border-radius:10px;padding:8px 10px;min-height:38px}
 .editing{font-size:14px;font-weight:600;color:var(--orange)}
+.fold{background:var(--card);border-radius:18px;margin-top:14px}
+.fold>summary{list-style:none;cursor:pointer;font-weight:700;font-size:20px;letter-spacing:-.02em;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:18px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:-4px 4px 0 0}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.fold>summary:focus-visible{outline:3px solid var(--orange)}
+.fold>.steps,.fold>.list{margin:0 12px 12px;background:none}
+.fold>.list{border-top:.5px solid var(--sep);margin:0 8px 8px;border-radius:0}
 /* simple entry form */
 .eform{display:grid;gap:26px;max-width:860px}
 .grp h3{font-size:17px;margin:0 2px 4px}
@@ -181,7 +189,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <span class="editing" id="editing" hidden>Urejaš shranjen odčitek</span>
     </div>
     <div class="eform" id="entry"></div>
-    <div class="below"><input id="opomba" placeholder="Opomba (npr. vlažna drva, restart ob 19:10)" autocomplete="off"></div>
     <p class="err" id="err" role="alert"></p>
   </div>
 
@@ -357,7 +364,7 @@ const mins=m=>m==null?'–':m<60?m+' min':Math.floor(m/60)+' h '+z2(m%60);
 /* ---------- entry form ---------- */
 const TEMPS=[['pec','Peč'],['kotel','Kotel'],['bojler','Bojler'],['soba1','Soba 1'],['soba2','Soba 2'],['zunaj','Zunaj']];
 const SETS=[['ata212','ATA212 (regulator zraka)','num'],['glave_k','Glava kopalnice','sel'],['glave1','Glave soba 1','sel'],['glave2','Glave soba 2','sel']];
-const KEYS=[...TEMPS.map(x=>x[0]),...SETS.map(x=>x[0]),'restart'];
+const KEYS=[...TEMPS.map(x=>x[0]),...SETS.map(x=>x[0])];
 let ev='odcitek',editId=null,whenTouched=false;
 function buildEntry(){
   const box=$('#entry');
@@ -366,11 +373,9 @@ function buildEntry(){
     ?'<label class="fld"><span class="cl">'+l+'</span><span class="in"><select data-k="'+k+'" aria-label="'+l+'">'+OPT[OK[k]].map(o=>'<option value="'+o+'">'+fmtOpt(OK[k],o)+'</option>').join('')+'</select></span></label>'
     :'<label class="fld"><span class="cl">'+l+'</span><span class="in"><input data-k="'+k+'" inputmode="decimal" autocomplete="off" aria-label="'+l+'"></span></label>';
   box.innerHTML='<section class="grp"><h3>Temperature</h3><p class="sub">Vpiši, kar vidiš. Prazna polja so v redu.</p><div class="fgrid">'+TEMPS.map(num_).join('')+'</div></section>'
-    +'<section class="grp"><h3>Nastavitve</h3><p class="sub">Spremeni samo, če si kaj prestavil.</p><div class="fgrid">'+SETS.map(set_).join('')+'</div></section>'
-    +'<button type="button" class="tog" data-k="restart" data-v="" aria-pressed="false">Logamatic je bil restartan</button>';
+    +'<section class="grp"><h3>Nastavitve</h3><p class="sub">Spremeni samo, če si kaj prestavil.</p><div class="fgrid">'+SETS.map(set_).join('')+'</div></section>';
   box.addEventListener('input',e=>{const c=e.target.closest('.fld');if(!c)return;c.classList.remove('bad');markChip(c)});
   box.addEventListener('change',e=>{const c=e.target.closest('.fld');if(c)markChip(c)});
-  box.querySelector('.tog').onclick=e=>setTgl(e.currentTarget,e.currentTarget.dataset.v==='da'?'':'da');
   $('#ev').innerHTML=EV.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===ev)+'">'+t+'</button>').join('');
   $('#ev').onclick=e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.v;$$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#when').addEventListener('input',()=>whenTouched=true);
@@ -391,7 +396,6 @@ function fillForm(row){
   ev=row?row.dogodek||'odcitek':(!last||Date.now()-tms(last.cas)>8*3600e3?'prihod':'odcitek');
   $$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ev));
   $('#when').value=row?row.cas:lt(new Date());whenTouched=!!row;
-  $('#opomba').value=row?row.opomba||'':'';
   $('#editing').hidden=!row;$('#bdel').hidden=!row;$('#bcancel').hidden=!row;
   $('#bsave').textContent=row?'Shrani popravek':'Shrani odčitek';$('#err').textContent='';
 }
@@ -404,8 +408,8 @@ function collect(){
     if(NUMS.includes(k)&&v!==''){const n=num(v);if(n==null||n<-40||n>130){bad.push(k);f.closest('.fld').classList.add('bad');continue}v=String(n)}
     r[k]=v;if(v!==''&&!CFG.includes(k))any=true}
   for(const k of CFG)if(r[k]===''&&!field(k))r[k]=cfg[k]??'';
-  r.cas=$('#when').value||lt(new Date());r.dogodek=ev;r.opomba=$('#opomba').value.trim();r.id=editId||newId();
-  return {r,bad,any:any||!!r.opomba||ev!=='odcitek'};
+  r.cas=$('#when').value||lt(new Date());r.dogodek=ev;r.id=editId||newId();
+  return {r,bad,any:any||ev!=='odcitek'};
 }
 function save(){
   const {r,bad,any}=collect();

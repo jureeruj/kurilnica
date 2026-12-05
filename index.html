@@ -39,7 +39,7 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .dia{min-width:1200px;position:relative}.dia svg{display:block;width:100%;height:auto}
 svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill:var(--ink)}
-.pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
+.mx{stroke:var(--orange)}.pr{stroke:var(--red)}.pb{stroke:var(--blue)}.pn{stroke:var(--pipe)}
 .quiet .valve{stroke:var(--mut);stroke-width:1.1;fill:var(--card)}.quiet line[stroke="var(--ink)"]{stroke:var(--mut)}.quiet .wire{stroke:var(--sep)}.quiet .off{stroke:var(--sep)}.quiet .bodyn{stroke:var(--fill2)}.quiet .doorn{stroke:var(--fill2)}
 .cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
 .pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
@@ -79,6 +79,14 @@ button.li:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .seg button:focus-visible{outline:3px solid var(--orange)}
 .when{font:500 16px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--fill);border:0;border-radius:10px;padding:8px 10px;min-height:38px}
 .editing{font-size:14px;font-weight:600;color:var(--orange)}
+.fold{background:var(--card);border-radius:18px;margin-top:14px}
+.fold>summary{list-style:none;cursor:pointer;font-weight:700;font-size:20px;letter-spacing:-.02em;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:18px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:-4px 4px 0 0}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.fold>summary:focus-visible{outline:3px solid var(--orange)}
+.fold>.steps,.fold>.list{margin:0 12px 12px;background:none}
+.fold>.list{border-top:.5px solid var(--sep);margin:0 8px 8px;border-radius:0}
 /* simple entry form */
 .eform{display:grid;gap:26px;max-width:860px}
 .grp h3{font-size:17px;margin:0 2px 4px}
@@ -181,7 +189,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <span class="editing" id="editing" hidden>Urejaš shranjen odčitek</span>
     </div>
     <div class="eform" id="entry"></div>
-    <div class="below"><input id="opomba" placeholder="Opomba (npr. vlažna drva, restart ob 19:10)" autocomplete="off"></div>
     <p class="err" id="err" role="alert"></p>
   </div>
 
@@ -204,9 +211,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <section class="band" id="p-razlaga" role="tabpanel" aria-labelledby="t-razlaga" hidden>
   <div class="panel">
     <div class="scroll"><div class="dia"><svg viewBox="60 0 1640 660" role="img" aria-label="Spodaj: izklopljeno kurilno olje, kotel Buderus Logano G125 z Logamaticom 2107 in peč Buderus Logano G201 na drva z regulatorjem ATA212. Peč greje vodo v kotlu, iz kotla gre v razdelilnik. Zgoraj trije porabniki: bojler za toplo vodo (Wilo), radiatorji kopalnic (Seltron z mešalnim ventilom) in radiatorji v hiši (Grundfos), ki se zaženejo nad približno 50 stopinj ali po restartu Logamatica.">
-<line x1="448" y1="326" x2="1470" y2="326" class="pb" stroke-width="8" stroke-linecap="round"/>
-<polyline points="448,326 448,590 425,590" fill="none" class="pb" stroke-width="8" stroke-linejoin="round"/>
-<path d="M436 582 L426 590 L436 598" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 18)"/>
+<line x1="520" y1="326" x2="1470" y2="326" class="pb" stroke-width="8" stroke-linecap="round"/>
+<polyline points="520,326 448,326 448,590 425,590" fill="none" class="mx" stroke-width="8" stroke-linejoin="round"/>
+<path d="M436 582 L426 590 L436 598" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 18)"/>
 <line x1="770" y1="180" x2="770" y2="326" class="pb" stroke-width="8"/>
 <line x1="1120" y1="180" x2="1120" y2="326" class="pb" stroke-width="8"/>
 <line x1="1470" y1="180" x2="1470" y2="326" class="pb" stroke-width="8"/>
@@ -244,14 +251,14 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <polyline points="1120,180 1120,326" fill="none" class="flow"/>
 <polyline points="1550,300 1550,180" fill="none" class="flow"/>
 <polyline points="1470,180 1470,326" fill="none" class="flow"/>
-<rect x="660" y="30" width="300" height="150" rx="18" class="cardv"/><rect x="680" y="50" width="36" height="36" rx="10" fill="var(--blue)"/><g transform="translate(698 67) scale(1.25)"><path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="6.5" r="1.5" fill="#fff"/></g><text x="680" y="114" class="tt">Bojler</text><g transform="translate(687 131.5)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="700" y="136" class="ts">Wilo · I</text><g transform="translate(687 151.5)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="700" y="156" class="tm">do 35 °C</text>
-<rect x="1010" y="30" width="300" height="150" rx="18" class="cardv"/><rect x="1030" y="50" width="36" height="36" rx="10" fill="#5856d6"/><g transform="translate(1038 68)"><path d="M-7.5 -7 V7 M-2.5 -7 V7 M2.5 -7 V7 M7.5 -7 V7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><text x="1030" y="114" class="tt">Radiatorji kopalnic</text><g transform="translate(1037 131.5)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="1050" y="136" class="ts">Seltron · I</text><g transform="translate(1037 151.5)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="1050" y="156" class="tm">glava 1</text>
-<rect x="1360" y="30" width="300" height="150" rx="18" class="cardv"/><rect x="1380" y="50" width="36" height="36" rx="10" fill="var(--green)"/><g transform="translate(1388 68)"><path d="M-9 0 L0 -8 L9 0 M-6.5 -2 V8 H6.5 V-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1380" y="114" class="tt">Radiatorji v hiši</text><g transform="translate(1387 131.5)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="1400" y="136" class="ts">Grundfos · I</text><g transform="translate(1387 151.5)" class="gio"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="1400" y="156" class="to">kotel od 50 °C</text>
+<rect x="660" y="30" width="300" height="150" rx="18" class="cardv"/><rect x="680" y="50" width="36" height="36" rx="10" fill="var(--blue)"/><g transform="translate(698 67) scale(1.25)"><path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="6.5" r="1.5" fill="#fff"/></g><text x="680" y="114" class="tt">Bojler</text><g transform="translate(687 131.5)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="700" y="136" class="ts">Črpalka Wilo · I</text><g transform="translate(687 151.5)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="700" y="156" class="tm">do 35 °C</text>
+<rect x="1010" y="30" width="300" height="150" rx="18" class="cardv"/><rect x="1254" y="50" width="36" height="36" rx="10" fill="#5856d6"/><g transform="translate(1272 68)"><path d="M-7.5 -7 V7 M-2.5 -7 V7 M2.5 -7 V7 M7.5 -7 V7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><text x="1030" y="114" class="tt">Radiatorji kopalnic</text><g transform="translate(1037 131.5)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="1050" y="136" class="ts">Črpalka Seltron · I</text><g transform="translate(1037 151.5)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="1050" y="156" class="tm">glava 1</text>
+<rect x="1360" y="30" width="300" height="150" rx="18" class="cardv"/><rect x="1604" y="50" width="36" height="36" rx="10" fill="var(--green)"/><g transform="translate(1622 68)"><path d="M-9 0 L0 -8 L9 0 M-6.5 -2 V8 H6.5 V-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1380" y="114" class="tt">Radiatorji v hiši</text><g transform="translate(1387 131.5)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="1400" y="136" class="ts">Črpalka Grundfos · I</text><g transform="translate(1387 151.5)" class="gio"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="1400" y="156" class="to">kotel od 50 °C</text>
 <g transform="translate(1640 152)" class="gio"><path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9" fill="none"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2" fill="none"/></g>
-<text x="1294" y="79" text-anchor="end" class="bign">2</text>
-<text x="1644" y="79" text-anchor="end" class="bign">1</text>
+<text x="1030" y="79" class="bign">2</text>
+<text x="1380" y="79" class="bign">1</text>
 <path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
-<text x="124" y="556" text-anchor="middle" class="tm" style="font-size:13px;font-weight:600">Kurilno</text><text x="124" y="572" text-anchor="middle" class="tm" style="font-size:13px;font-weight:600">olje</text><g transform="translate(124 592)" class="gim"><path d="M0 -7 V-1.5 M-4.3 -4.3 A6 6 0 1 0 4.3 -4.3" fill="none"/></g>
+<text x="124" y="566" text-anchor="middle" class="tm" style="font-size:14px;font-weight:600">olje</text>
 <path d="M166 587 H288" class="off"/>
 <path d="M210 620 V470 Q210 430 252 430 H383 Q425 430 425 470 V620 Z" class="body"/>
 <path d="M224 620 V476 Q224 444 258 444 H377 Q411 444 411 476 V620" fill="none" stroke="var(--sep)" stroke-width="1.2"/>
@@ -260,7 +267,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <text x="317.5" y="476" text-anchor="middle" class="tt" style="font-size:17px">Kotel</text><text x="317.5" y="494" text-anchor="middle" class="ts" style="font-size:12px">Buderus Logano G125</text>
 <g transform="translate(294 521)" class="gio"><circle r="6.5" fill="none"/><path d="M0 -3.5 V0 L2.6 1.8" fill="none"/></g><text x="307" y="526" class="to">22 °C</text><text x="317.5" y="545" text-anchor="middle" class="tm">od 00:00, vsak dan</text>
 
-<rect x="288.5" y="574" width="58" height="26" rx="8" class="off"/><text x="317.5" y="591" text-anchor="middle" class="tm" style="font-size:11px">gorilnik</text>
 <rect x="466" y="400" width="224" height="14" rx="3" class="body"/>
 <rect x="470" y="414" width="216" height="206" class="body"/>
 <rect x="490" y="414" width="176" height="206" class="front"/>
@@ -284,10 +290,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <circle cx="876" cy="430" r="14" class="step"/><text x="876" y="434.5" text-anchor="middle" class="stept">6</text>
 </svg></div></div>
   </div>
-  <div class="legend"><span><i style="background:var(--red)"></i>vroča voda</span><span><i style="background:var(--blue)"></i>povratek</span><span><i style="background:none;border-top:2px dashed var(--mut);height:0"></i>izklopljeno</span><span><i style="background:#5ac8fa"></i>mrzla voda</span><span><i style="background:none;border-top:2px dotted var(--mut);height:0"></i>krmilni kabel</span><span>peč → kotel → razdelilnik</span></div>
-    <div class="legend icons"><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></svg>črpalka · stopnja</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -5 L7 5 L7 -5 L-7 5 Z" fill="none"/></svg>vrtljivi ventil z motorjem</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -1 L7 7 L7 -1 L-7 7 Z" fill="none"/><path d="M0 3 V-6 M-3 -6 H3" fill="none"/></svg>ročni ventil</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6.5" fill="none"/><path d="M0 0 L3.5 -3.5" fill="none"/></svg>tlak</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></svg>temperatura</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6.5" fill="none"/><path d="M0 -3.5 V0 L2.6 1.8" fill="none"/></svg>program Logamatica</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -2 H3 A2.5 2.5 0 1 0 0.5 -4.5 M-7 2 H5 A2.5 2.5 0 1 1 2.5 4.5" fill="none"/></svg>regulator zraka</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="none"/><circle r="3" fill="none"/></svg>termostat</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none"/><circle cx="5.5" cy="6.5" r="1.4" style="fill:currentColor;stroke:none"/></svg>vodovod</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M0 -7 V-1.5 M-4.3 -4.3 A6 6 0 1 0 4.3 -4.3" fill="none"/></svg>izklopljeno</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9" fill="none"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2" fill="none"/></svg>po potrebi restart Logamatica</span></div>
-  <p class="note">Na telefonu shemo povlečeš vstran.</p>
-  <h2 class="h2s">Pot vode v šestih korakih</h2>
+  <div class="legend"><span><i style="background:var(--red)"></i>vroča voda</span><span><i style="background:var(--blue)"></i>povratek</span><span><i style="background:var(--orange)"></i>povratek + voda iz peči</span><span><i style="background:none;border-top:2px dashed var(--mut);height:0"></i>izklopljeno</span><span><i style="background:#5ac8fa"></i>mrzla voda</span><span><i style="background:none;border-top:2px dotted var(--mut);height:0"></i>krmilni kabel</span><span>peč → kotel → razdelilnik</span></div>
+    <div class="legend icons"><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></svg>črpalka · stopnja</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -5 L7 5 L7 -5 L-7 5 Z" fill="none"/></svg>vrtljivi ventil z motorjem</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -1 L7 7 L7 -1 L-7 7 Z" fill="none"/><path d="M0 3 V-6 M-3 -6 H3" fill="none"/></svg>ročni ventil</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6.5" fill="none"/><path d="M0 0 L3.5 -3.5" fill="none"/></svg>tlak</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></svg>temperatura</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6.5" fill="none"/><path d="M0 -3.5 V0 L2.6 1.8" fill="none"/></svg>program Logamatica</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -2 H3 A2.5 2.5 0 1 0 0.5 -4.5 M-7 2 H5 A2.5 2.5 0 1 1 2.5 4.5" fill="none"/></svg>regulator zraka</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="none"/><circle r="3" fill="none"/></svg>termostat</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none"/><circle cx="5.5" cy="6.5" r="1.4" style="fill:currentColor;stroke:none"/></svg>vodovod</span><span><svg class="lgi" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9" fill="none"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2" fill="none"/></svg>po potrebi restart Logamatica</span></div>
+  <details class="fold"><summary>Pot vode v šestih korakih</summary>
   <ol class="steps">
     <li><b>Peč segreje vodo.</b> Drva gorijo, ATA212 odpira loputo zraka, dokler peč ni dovolj vroča.</li>
     <li><b>Vroča voda iz peči gre v kotel.</b> Teče iz vrha peči v povratno cev in z njo v spodnji del kotla.</li>
@@ -295,8 +300,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
     <li><b>Črpalke razdelijo toploto.</b> Wilo v bojler, Seltron prek mešalnega ventila v kopalnice, Grundfos v hišo.</li>
     <li><b>Ohlajena voda se vrača.</b> Iz radiatorjev in bojlerja gre po modri cevi nazaj proti kotlu.</li>
     <li><b>Ventil peči pošlje del povratka skozi peč.</b> Motor ga vrti, verjetno po ukazu termostata Imit; tako se krog zapre in voda se znova segreje.</li>
-  </ol>
-<h2 class="h2s">Izhodiščne nastavitve</h2>
+  </ol></details>
+<details class="fold"><summary>Izhodiščne nastavitve</summary>
 <div class="list">
     <div class="li"><b>Logamatic, program</b><span>Moj program</span><small>22 °C od 00:00 za vse dni v tednu: ves čas dnevni način, krog 1 ponoči ne obstane.</small></div>
     <div class="li"><b>Grundfos, krog 1</b><span>I</span><small>Če se peč pregreva, poskusi II: hiša vzame več toplote.</small></div>
@@ -306,7 +311,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
     <div class="li"><b>Bojler, topla voda</b><span>35 °C</span><small>Višek toplote lahko sprejme do približno 60 °C; več ni dobro.</small></div>
     <div class="li"><b>ATA212</b><span>70</span><small>Izhodišče za loputo zraka na peči.</small></div>
     <div class="li"><b>Soba 1 / soba 2</b><span>14–19 / 21 °C</span><small>Glave: 1,5 med tednom, malo pod 3 med vikendom; soba 2 malo nad 3.</small></div>
-  </div>
+  </div></details>
+
 </section>
 </main>
 
@@ -458,7 +464,7 @@ const mins=m=>m==null?'–':m<60?m+' min':Math.floor(m/60)+' h '+z2(m%60);
 /* ---------- entry form ---------- */
 const TEMPS=[['pec','Peč'],['kotel','Kotel'],['bojler','Bojler'],['soba1','Soba 1'],['soba2','Soba 2'],['zunaj','Zunaj']];
 const SETS=[['ata212','ATA212 (regulator zraka)','num'],['glave_k','Glava kopalnice','sel'],['glave1','Glave soba 1','sel'],['glave2','Glave soba 2','sel']];
-const KEYS=[...TEMPS.map(x=>x[0]),...SETS.map(x=>x[0]),'restart'];
+const KEYS=[...TEMPS.map(x=>x[0]),...SETS.map(x=>x[0])];
 let ev='odcitek',editId=null,whenTouched=false;
 function buildEntry(){
   const box=$('#entry');
@@ -467,11 +473,9 @@ function buildEntry(){
     ?'<label class="fld"><span class="cl">'+l+'</span><span class="in"><select data-k="'+k+'" aria-label="'+l+'">'+OPT[OK[k]].map(o=>'<option value="'+o+'">'+fmtOpt(OK[k],o)+'</option>').join('')+'</select></span></label>'
     :'<label class="fld"><span class="cl">'+l+'</span><span class="in"><input data-k="'+k+'" inputmode="decimal" autocomplete="off" aria-label="'+l+'"></span></label>';
   box.innerHTML='<section class="grp"><h3>Temperature</h3><p class="sub">Vpiši, kar vidiš. Prazna polja so v redu.</p><div class="fgrid">'+TEMPS.map(num_).join('')+'</div></section>'
-    +'<section class="grp"><h3>Nastavitve</h3><p class="sub">Spremeni samo, če si kaj prestavil.</p><div class="fgrid">'+SETS.map(set_).join('')+'</div></section>'
-    +'<button type="button" class="tog" data-k="restart" data-v="" aria-pressed="false">Logamatic je bil restartan</button>';
+    +'<section class="grp"><h3>Nastavitve</h3><p class="sub">Spremeni samo, če si kaj prestavil.</p><div class="fgrid">'+SETS.map(set_).join('')+'</div></section>';
   box.addEventListener('input',e=>{const c=e.target.closest('.fld');if(!c)return;c.classList.remove('bad');markChip(c)});
   box.addEventListener('change',e=>{const c=e.target.closest('.fld');if(c)markChip(c)});
-  box.querySelector('.tog').onclick=e=>setTgl(e.currentTarget,e.currentTarget.dataset.v==='da'?'':'da');
   $('#ev').innerHTML=EV.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===ev)+'">'+t+'</button>').join('');
   $('#ev').onclick=e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.v;$$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#when').addEventListener('input',()=>whenTouched=true);
@@ -492,7 +496,6 @@ function fillForm(row){
   ev=row?row.dogodek||'odcitek':(!last||Date.now()-tms(last.cas)>8*3600e3?'prihod':'odcitek');
   $$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ev));
   $('#when').value=row?row.cas:lt(new Date());whenTouched=!!row;
-  $('#opomba').value=row?row.opomba||'':'';
   $('#editing').hidden=!row;$('#bdel').hidden=!row;$('#bcancel').hidden=!row;
   $('#bsave').textContent=row?'Shrani popravek':'Shrani odčitek';$('#err').textContent='';
 }
@@ -505,8 +508,8 @@ function collect(){
     if(NUMS.includes(k)&&v!==''){const n=num(v);if(n==null||n<-40||n>130){bad.push(k);f.closest('.fld').classList.add('bad');continue}v=String(n)}
     r[k]=v;if(v!==''&&!CFG.includes(k))any=true}
   for(const k of CFG)if(r[k]===''&&!field(k))r[k]=cfg[k]??'';
-  r.cas=$('#when').value||lt(new Date());r.dogodek=ev;r.opomba=$('#opomba').value.trim();r.id=editId||newId();
-  return {r,bad,any:any||!!r.opomba||ev!=='odcitek'};
+  r.cas=$('#when').value||lt(new Date());r.dogodek=ev;r.id=editId||newId();
+  return {r,bad,any:any||ev!=='odcitek'};
 }
 function save(){
   const {r,bad,any}=collect();
