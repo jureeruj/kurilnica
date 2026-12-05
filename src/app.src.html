@@ -31,7 +31,7 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 .gear{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--ink)}
 .gear svg{width:22px;height:22px}
 #sync.ok{color:var(--green)}#sync.wait{color:var(--orange)}#sync.err{color:var(--red)}#sync.idle{color:var(--mut)}
-.tabs{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill2);border-radius:12px;padding:3px;margin:20px 0 0;width:min(100%,560px)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill2);border-radius:12px;padding:3px;margin:20px 0 0;width:100%}
 .tabs button{all:unset;cursor:pointer;text-align:center;font-weight:600;font-size:15px;padding:8px 10px;border-radius:9px;color:var(--ink)}
 @media (max-width:420px){.tabs button{font-size:13px;padding:8px 4px}}
 .tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -44,8 +44,8 @@ svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill
 .quiet .valve{stroke:var(--mut);stroke-width:1.1;fill:var(--card)}.quiet line[stroke="var(--ink)"]{stroke:var(--mut)}.quiet .wire{stroke:var(--sep)}.quiet .off{stroke:var(--sep)}.quiet .bodyn{stroke:var(--fill2)}.quiet .doorn{stroke:var(--fill2)}
 .cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
 .pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
-.tt{font-size:13px;font-weight:600;letter-spacing:-.01em}.ts{font-size:10px;fill:var(--ink)!important}.tm{font-size:10px;fill:var(--mut)!important}.to{font-size:10px;font-weight:600;fill:var(--orange)!important}
-.body{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}.body2{fill:var(--fill2);stroke:var(--ink);stroke-width:1.2}.valve{fill:var(--card);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.tl{font-size:10px}.tl2{font-size:9.2px;fill:var(--mut)!important}
+.tt{font-size:15px;font-weight:600;letter-spacing:-.01em}.ts{font-size:11.5px;fill:var(--ink)!important}.tm{font-size:11.5px;fill:var(--mut)!important}.to{font-size:11.5px;font-weight:600;fill:var(--orange)!important}
+.body{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}.body2{fill:var(--fill2);stroke:var(--ink);stroke-width:1.2}.valve{fill:var(--card);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.tl{font-size:11.5px}.tl2{font-size:10.5px;fill:var(--mut)!important}
 .bodyn{fill:var(--fill);stroke:var(--sep);stroke-width:1.4}.frontn{fill:var(--fill2);stroke:var(--sep);stroke-width:1.2}.doorn{fill:none;stroke:var(--sep);stroke-width:1.2}
 .front{fill:light-dark(#3a3a3c,#2c2c2e);stroke:var(--ink);stroke-width:1.2}.door{fill:light-dark(#48484a,#3a3a3c);stroke:light-dark(#1d1d1f,#636366);stroke-width:1.2}.plate{fill:light-dark(#1d1d1f,#000)}
 .cold{stroke:#5ac8fa}.bign{font-size:30px;font-weight:700;fill:var(--mut)!important;letter-spacing:-.02em}
@@ -74,9 +74,10 @@ button.li:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .tag{font-size:12px;font-weight:600;color:var(--orange);margin-left:6px}
 /* entry header */
 .ehead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:2px 2px 14px}
-.seg{display:inline-grid;grid-template-columns:repeat(3,auto);background:var(--fill);border-radius:10px;padding:3px}
-@media (max-width:600px){.seg{display:grid;width:100%}.seg button{text-align:center;padding:7px 4px}.when{width:100%}}
-.seg button{all:unset;cursor:pointer;font-size:15px;font-weight:600;padding:7px 13px;border-radius:8px;color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%;background:var(--fill);border-radius:12px;padding:3px}
+.seg button{text-align:center}
+.eform[hidden],.evhint[hidden]{display:none}.evhint{margin:2px 4px 0;color:var(--mut);font-size:15px}
+.seg button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;font-size:16px;font-weight:600;padding:11px 8px;border-radius:10px;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .seg button:focus-visible{outline:3px solid var(--orange)}
 .when{font:500 16px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--fill);border:0;border-radius:10px;padding:8px 10px;min-height:38px}
@@ -137,10 +138,13 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .reco .big{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .reco p{margin:0;color:var(--mut);font-size:15px}
 .reco button{justify-self:start;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:var(--card);border-radius:16px;padding:14px 16px}
-.stat .n{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat .l{font-size:13px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border-radius:18px;padding:14px 18px 14px;display:grid;gap:2px}.stat.ok{box-shadow:inset 0 3px 0 var(--green)}.stat.warn{box-shadow:inset 0 3px 0 var(--orange)}.stat .sub{font-size:12px;color:var(--mut)}
+.stat .n{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--mut);font-weight:600}
+.dtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 4px 14px}.dtop select{font:600 17px -apple-system,Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:12px;padding:10px 14px}
+.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 18px;margin-top:6px;align-items:start}.dcols h2{margin:26px 4px 10px;font-size:20px}
+.plain .legend{margin:12px 0 0}.panel+.plain{margin-top:28px}.eform .plain{margin:0 2px}.eform .plain>summary{font-size:17px}
 .stat .w{color:var(--orange)}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:12px}
 .chart{background:var(--card);border-radius:18px;padding:16px 16px 10px;position:relative}
@@ -196,30 +200,25 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <div class="panel">
     <div class="ehead">
       <div class="seg" id="ev" role="group" aria-label="Dogodek"></div>
-      <input type="datetime-local" class="when" id="when" aria-label="Čas odčitka">
-      <span class="editing" id="editing" hidden>Urejaš shranjen odčitek</span>
+      <span class="editing" id="editing" hidden></span>
     </div>
-    <div class="eform" id="entry"></div>
+    <p class="evhint" id="evhint">Izberi, kaj vpisuješ. Datum in uro zabeležim sam.</p>
+    <div class="eform" id="entry" hidden></div>
     <p class="err" id="err" role="alert"></p>
   </div>
 
-  <h2>Odčitki</h2>
-  <div class="list" id="log"></div>
 </section>
 
 <section class="band" id="p-rezultati" role="tabpanel" aria-labelledby="t-rezultati" hidden>
-  <h2 class="h2s" style="margin-top:20px">Naslednji poskus</h2>
-  <div id="reco"></div>
-
-  <h2>Seja</h2>
-  <div class="selrow"><select id="sess" aria-label="Izberi sejo"></select><span class="small" id="sessinfo"></span></div>
+  <div class="dtop"><select id="sess" aria-label="Izberi sejo"></select><span class="small" id="sessinfo"></span></div>
   <div class="stats" id="stats"></div>
   <div class="charts" id="charts"></div>
-
-  <h2>Primerjava nastavitev</h2>
-  <div class="list" id="cmp"></div>
-  <p class="small" style="margin-top:8px">Ocena je čas do tople sobe 2 v minutah, s kaznijo za pregreto peč, vroč bojler in restart. Manj je bolje.</p>
-
+  <div class="dcols">
+    <div><h2>Naslednji poskus</h2><div id="reco"></div></div>
+    <div><h2>Primerjava nastavitev</h2><div class="list" id="cmp"></div><p class="small" style="margin-top:8px">Ocena je čas do tople sobe 2 v minutah, s kaznijo za pregreto peč, vroč bojler in restart. Manj je bolje.</p></div>
+  </div>
+  <h2 style="margin-top:30px">Odčitki</h2>
+  <div class="list" id="log"></div>
 </section>
 
 <section class="band" id="p-diagnostika" role="tabpanel" aria-labelledby="t-diagnostika" hidden>
@@ -377,7 +376,9 @@ const mins=m=>m==null?'–':m<60?m+' min':Math.floor(m/60)+' h '+z2(m%60);
 const TEMPS=[['pec','Peč'],['kotel','Kotel'],['bojler','Bojler'],['soba1','Soba 1'],['soba2','Soba 2'],['zunaj','Zunaj']];
 const SETS=[['ata212','ATA212 (regulator zraka)','num'],['glave_k','Glava kopalnice','sel'],['glave1','Glave soba 1','sel'],['glave2','Glave soba 2','sel']];
 const KEYS=[...TEMPS.map(x=>x[0]),...SETS.map(x=>x[0])];
-let ev='odcitek',editId=null,whenTouched=false;
+let ev='',editId=null,curTab='vnos';
+function updBar(){$('#bar').hidden=curTab!=='vnos'||!ev}
+function showForm(){$('#entry').hidden=!ev;$('#evhint').hidden=!!ev;updBar()}
 function buildEntry(){
   const box=$('#entry');
   const num_=([k,l])=>'<label class="fld"><span class="cl">'+l+'</span><span class="in"><input data-k="'+k+'" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="'+l+'"><em>°C</em></span></label>';
@@ -385,12 +386,11 @@ function buildEntry(){
     ?'<label class="fld"><span class="cl">'+l+'</span><span class="in"><select data-k="'+k+'" aria-label="'+l+'">'+OPT[OK[k]].map(o=>'<option value="'+o+'">'+fmtOpt(OK[k],o)+'</option>').join('')+'</select></span></label>'
     :'<label class="fld"><span class="cl">'+l+'</span><span class="in"><input data-k="'+k+'" inputmode="decimal" autocomplete="off" aria-label="'+l+'"></span></label>';
   box.innerHTML='<section class="grp"><h3>Temperature</h3><p class="sub">Vpiši, kar vidiš. Prazna polja so v redu.</p><div class="fgrid">'+TEMPS.map(num_).join('')+'</div></section>'
-    +'<section class="grp"><h3>Nastavitve</h3><p class="sub">Spremeni samo, če si kaj prestavil.</p><div class="fgrid">'+SETS.map(set_).join('')+'</div></section>';
+    +'<details class="plain"><summary>Nastavitve</summary><p class="sub" style="margin:8px 0 10px;color:var(--mut);font-size:14px">Spremeni samo, če si kaj prestavil.</p><div class="fgrid">'+SETS.map(set_).join('')+'</div></details>';
   box.addEventListener('input',e=>{const c=e.target.closest('.fld');if(!c)return;c.classList.remove('bad');markChip(c)});
   box.addEventListener('change',e=>{const c=e.target.closest('.fld');if(c)markChip(c)});
   $('#ev').innerHTML=EV.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===ev)+'">'+t+'</button>').join('');
-  $('#ev').onclick=e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.v;$$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-  $('#when').addEventListener('input',()=>whenTouched=true);
+  $('#ev').onclick=e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.v;$$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x===b));showForm()};
 }
 function setTgl(el,v){el.dataset.v=v;el.setAttribute('aria-pressed',v==='da')}
 function field(k){return $('#entry [data-k="'+k+'"]')}
@@ -405,10 +405,10 @@ function fillForm(row){
     if(f.tagName==='INPUT')f.placeholder=CFG.includes(k)?'–':(recent&&last[k]!==''&&!row?String(last[k]).replace('.',','):'–');
     const c=f.closest('.fld');c.classList.remove('bad');markChip(c);
   }
-  ev=row?row.dogodek||'odcitek':(!last||Date.now()-tms(last.cas)>8*3600e3?'prihod':'odcitek');
+  ev=row?(row.dogodek||'odcitek'):'';
   $$('#ev button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ev));
-  $('#when').value=row?row.cas:lt(new Date());whenTouched=!!row;
-  $('#editing').hidden=!row;$('#bdel').hidden=!row;$('#bcancel').hidden=!row;
+  showForm();
+  $('#editing').textContent=row?'Urejaš odčitek od '+dshort(row.cas):'';$('#editing').hidden=!row;$('#bdel').hidden=!row;$('#bcancel').hidden=!row;
   $('#bsave').textContent=row?'Shrani popravek':'Shrani odčitek';$('#err').textContent='';
 }
 function collect(){
@@ -420,11 +420,12 @@ function collect(){
     if(NUMS.includes(k)&&v!==''){const n=num(v);if(n==null||n<-40||n>130){bad.push(k);f.closest('.fld').classList.add('bad');continue}v=String(n)}
     r[k]=v;if(v!==''&&!CFG.includes(k))any=true}
   for(const k of CFG)if(r[k]===''&&!field(k))r[k]=cfg[k]??'';
-  r.cas=$('#when').value||lt(new Date());r.dogodek=ev;r.id=editId||newId();
+  r.cas=old?old.cas:lt(new Date());r.dogodek=ev;r.id=editId||newId();
   return {r,bad,any:any||ev!=='odcitek'};
 }
 function save(){
   const {r,bad,any}=collect();
+  if(!ev){$('#err').textContent='Izberi prihod, odčitek ali odhod.';return}
   if(bad.length){$('#err').textContent='Preveri označena polja: '+bad.map(k=>NAMES[k]||k).join(', ')+'.';return}
   if(!any){$('#err').textContent='Vpiši vsaj eno vrednost.';return}
   queue.push({op:'put',row:r});LS.set('queue',queue);
@@ -501,9 +502,15 @@ function renderReco(S){
 function renderStats(s){
   const st=$('#stats');if(!s){st.innerHTML='';$('#charts').innerHTML='<div class="chart empty">Ko vpišeš prve odčitke, se tu izriše potek.</div>';$('#sessinfo').textContent='';return}
   const F=v=>v==null?'–':String(v).replace('.',',')+' °C';
-  const cards=[[mins(s.t_s2),'do tople sobe 2',false],[mins(s.t_k50),'do kotla 50 °C',false],[F(s.max_pec),'najvišja peč',s.max_pec>goals.pec],[F(s.max_boj),'najvišji bojler',s.max_boj>goals.bojler],[s.score==null?'–':s.score,'ocena',false]];
-  if(s.restart)cards.push(['da','restart Logamatica',true]);
-  st.innerHTML=cards.map(([n,l,w])=>'<div class="stat"><div class="n'+(w?' w':'')+'">'+n+'</div><div class="l">'+l+'</div></div>').join('');
+  const ok=(v,lim,over)=>v==null?'':(over?v<=lim:v>=lim)?'ok':'warn';
+  const cards=[[mins(s.t_s2),'do tople sobe 2','cilj '+F(goals.soba2),s.t_s2==null?'':s.t_s2<=180?'ok':'warn'],
+    [mins(s.t_k50),'do kotla 50 °C','',''],
+    [F(s.max_pec),'najvišja peč','cilj do '+F(goals.pec),ok(s.max_pec,goals.pec,true)],
+    [F(s.max_boj),'najvišji bojler','cilj do '+F(goals.bojler),ok(s.max_boj,goals.bojler,true)],
+    [F(s.max_s2),'najvišja soba 2','cilj '+F(goals.soba2),ok(s.max_s2,goals.soba2-.5,false)],
+    [s.score==null?'–':s.score,'ocena','manj je bolje','']];
+  if(s.restart)cards.push(['da','restart Logamatica','','warn']);
+  st.innerHTML=cards.map(([n,l,sub,state])=>'<div class="stat '+state+'"><div class="l">'+l+'</div><div class="n">'+n+'</div><div class="sub">'+sub+'</div></div>').join('');
   const c=s.cfg;$('#sessinfo').textContent=s.n+' odčitkov · zunaj '+(s.zunaj==null?'–':String(s.zunaj).replace('.',',')+' °C')+' · glave '+fmtVal('glave1',c.glave1)+'/'+fmtVal('glave2',c.glave2)+(c.ata212?' · ATA '+c.ata212:'');
   $('#charts').innerHTML='';
   chart('Voda',s,[['pec','peč'],['kotel','kotel'],['bojler','bojler']],[[50,'50 °C'],[goals.pec,'peč največ']]);
@@ -581,7 +588,7 @@ $('#sess').onchange=()=>renderStats(S[+$('#sess').value]||null);
 
 /* ---------- tabs ---------- */
 const TABS=['vnos','sistem','rezultati','diagnostika'];
-function showTab(n){for(const t of TABS){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos'}
+function showTab(n){for(const t of TABS){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}curTab=n;updBar()}
 TABS.forEach(t=>$('#t-'+t).onclick=()=>showTab(t));
 $('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TABS.findIndex(t=>$('#t-'+t).getAttribute('aria-selected')==='true');const n=TABS[(c+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];showTab(n);$('#t-'+n).focus()}});
 
@@ -599,8 +606,7 @@ $('#sync').onclick=()=>{if(!ready())toast('Odčitki so samo v tem telefonu. Odpr
 showTab(location.hash==='#sistem'?'sistem':'vnos');
 renderAll();sync();
 addEventListener('online',sync);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!whenTouched&&!editId)$('#when').value=lt(new Date());sync()}});
-setInterval(()=>{if(!whenTouched&&!editId&&document.activeElement!==$('#when'))$('#when').value=lt(new Date())},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){sync()}});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
