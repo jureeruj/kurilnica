@@ -10,10 +10,10 @@
 <g transform="rotate(90 780 614)"><path d="M771 607 L789 621 L789 607 L771 621 Z" class="valve"/><line x1="780" y1="614" x2="780" y2="600" stroke="var(--ink)" stroke-width="1.6"/><line x1="774" y1="600" x2="786" y2="600" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
 <g><path d="M1271 621 L1289 635 L1289 621 L1271 635 Z" class="valve"/><line x1="1280" y1="628" x2="1280" y2="614" stroke="var(--ink)" stroke-width="1.6"/><line x1="1274" y1="614" x2="1286" y2="614" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
 <path d="M838 314 L862 338 L862 314 L838 338 Z" class="valve"/>
-<line x1="857" y1="334" x2="866" y2="344" stroke="var(--mut)" stroke-width="2"/><text x="869" y="350" style="font-size:9.9px;font-weight:700;fill:var(--mut)">M</text>
-<polyline points="866,346 640,346 640,384" fill="none" class="wire"/><polyline points="640,346 342.5,346 342.5,402" fill="none" class="wire"/>
-<circle cx="640" cy="346" r="3" fill="var(--mut)"/>
-<line x1="400" y1="300" x2="1240" y2="300" class="pr" stroke-width="8" stroke-linecap="round"/><line x1="400" y1="430" x2="400" y2="300" class="pr" stroke-width="8" stroke-linecap="round"/>
+<text x="866" y="352" style="font-size:9.9px;font-weight:700;fill:var(--mut)">M</text>
+<polyline points="850,328 838,346 593,346 593,384" fill="none" class="wire"/><polyline points="593,346 342.5,346 342.5,402" fill="none" class="wire"/>
+<circle cx="850" cy="328" r="3.2" fill="var(--mut)"/><circle cx="593" cy="346" r="3" fill="var(--mut)"/>
+<line x1="410" y1="300" x2="1240" y2="300" class="pr" stroke-width="8" stroke-linecap="round"/><line x1="410" y1="430" x2="410" y2="300" class="pr" stroke-width="8" stroke-linecap="round"/>
 <line x1="470" y1="276" x2="470" y2="300" stroke="var(--sep)" stroke-width="4"/><circle cx="470" cy="232" r="44" class="bodyn"/><line x1="426" y1="232" x2="514" y2="232" stroke="var(--sep)"/>
 <text x="414" y="236" text-anchor="end" class="tl2">Raztezna posoda</text>
 <line x1="720" y1="180" x2="720" y2="300" class="pr" stroke-width="8" stroke-linecap="round"/>
@@ -25,7 +25,7 @@
 <line x1="910" y1="264" x2="980" y2="264" stroke="var(--mut)" stroke-width="3"/>
 <path d="M933 252 L957 276 L957 252 L933 276 Z" class="valve"/><text x="945" y="246" text-anchor="middle" style="font-size:11.7px;font-weight:700;fill:var(--mut)">M</text>
 
-<polyline points="400,430 400,300 1240,300" fill="none" class="flow"/>
+<polyline points="410,430 410,300 1240,300" fill="none" class="flow"/>
 <polyline points="1170,326 448,326 448,590 425,590" fill="none" class="flow"/>
 <polyline points="580,400 580,326" fill="none" class="flow"/>
 <polyline points="850,326 850,600 716,600" fill="none" class="flow"/>
@@ -35,30 +35,31 @@
 <polyline points="910,180 910,326" fill="none" class="flow"/>
 <polyline points="1240,300 1240,180" fill="none" class="flow"/>
 <polyline points="1170,180 1170,326" fill="none" class="flow"/>
-<rect x="560" y="30" width="240" height="172" rx="18" class="cardv"/><rect x="580" y="50" width="40" height="40" rx="11" fill="var(--blue)"/><g transform="translate(600 70) scale(1.3)"><path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="6.5" r="1.3" fill="#fff"/></g><g transform="translate(646 70) scale(1.5)"><rect x="-6" y="-9" width="12" height="16" rx="3.5" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3 -4 L3 -1.5 L-3 1 L3 3.5" fill="none" stroke="var(--mut)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3.5 7 V9.5 M3.5 7 V9.5" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="580" y="114" class="tt">Bojler</text><g transform="translate(587 138)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="600" y="142.5" class="ts">Črpalka Wilo na I</text><g transform="translate(587 160)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="600" y="164.5" class="tm">do 35 °C + morebitni viški</text>
-<rect x="820" y="30" width="240" height="172" rx="18" class="cardv"/><rect x="840" y="50" width="40" height="40" rx="11" fill="#5856d6"/><text x="860" y="78.5" text-anchor="middle" style="font-size:24px;font-weight:700;fill:#fff">2</text><g transform="translate(906 70) scale(1.5)"><path d="M-7.5 -7 V7 M-2.5 -7 V7 M2.5 -7 V7 M7.5 -7 V7" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="840" y="114" class="tt">Kopalnica radiatorji</text><g transform="translate(847 138)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="860" y="142.5" class="ts">Črpalka Seltron na I</text><g transform="translate(847 160)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="860" y="164.5" class="tm">do 22 °C · glava 1</text>
-<rect x="1080" y="30" width="240" height="172" rx="18" class="cardv"/><rect x="1100" y="50" width="40" height="40" rx="11" fill="var(--green)"/><text x="1120" y="78.5" text-anchor="middle" style="font-size:24px;font-weight:700;fill:#fff">1</text><g transform="translate(1166 70) scale(1.5)"><path d="M-9 0 L0 -8 L9 0 M-6.5 -2 V8 H6.5 V-2" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1100" y="114" class="tt">Hiša radiatorji</text><g transform="translate(1107 138)" class="gim"><circle r="6.5" fill="none"/><path d="M-2.5 -3.5 L4 0 L-2.5 3.5 Z" style="fill:currentColor;stroke:none"/></g><text x="1120" y="142.5" class="ts">Črpalka Grundfos na I</text><g transform="translate(1107 160)" class="gio"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="1120" y="164.5" class="to">deluje nad 50 °C v kotlu</text><g transform="translate(1107 182)" class="gio"><path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9" fill="none"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2" fill="none"/></g><text x="1120" y="186.5" class="to">po potrebi restart Logamatica</text>
+<g class="cg" tabindex="0"><rect x="560" y="30" width="240" height="154" rx="18" class="cardv"/><rect x="580" y="50" width="40" height="40" rx="11" fill="var(--blue)"/><g transform="translate(600 70) scale(1.3)"><path d="M-7 -2 H2 Q5.5 -2 5.5 1.5 V3 M-2.5 -2 V-6 M-5 -6 H0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="6.5" r="1.3" fill="#fff"/></g><g transform="translate(646 70) scale(1.5)"><rect x="-6" y="-9" width="12" height="16" rx="3.5" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3 -4 L3 -1.5 L-3 1 L3 3.5" fill="none" stroke="var(--mut)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3.5 7 V9.5 M3.5 7 V9.5" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="580" y="114" class="tt">Bojler</text><g transform="translate(587 138)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="600" y="142.5" class="tm">do 35 °C + morebitni viški</text><g class="ctip"><rect x="670" y="50" width="114" height="40" rx="10" fill="var(--ink)"/><text x="727" y="67" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--card)">Črpalka Wilo</text><text x="727" y="82" text-anchor="middle" style="font-size:11px;fill:var(--card)">na stopnji I</text></g></g>
+<g class="cg" tabindex="0"><rect x="820" y="30" width="240" height="154" rx="18" class="cardv"/><rect x="840" y="50" width="40" height="40" rx="11" fill="#5856d6"/><text x="860" y="78.5" text-anchor="middle" style="font-size:24px;font-weight:700;fill:#fff">2</text><g transform="translate(906 70) scale(1.5)"><path d="M-7.5 -7 V7 M-2.5 -7 V7 M2.5 -7 V7 M7.5 -7 V7" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="840" y="114" class="tt">Kopalnica radiatorji</text><g transform="translate(847 138)" class="gim"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="860" y="142.5" class="tm">do 22 °C · glava 1</text><g class="ctip"><rect x="930" y="50" width="114" height="40" rx="10" fill="var(--ink)"/><text x="987" y="67" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--card)">Črpalka Seltron</text><text x="987" y="82" text-anchor="middle" style="font-size:11px;fill:var(--card)">na stopnji I</text></g></g>
+<g class="cg" tabindex="0"><rect x="1080" y="30" width="240" height="154" rx="18" class="cardv"/><rect x="1100" y="50" width="40" height="40" rx="11" fill="var(--green)"/><text x="1120" y="78.5" text-anchor="middle" style="font-size:24px;font-weight:700;fill:#fff">1</text><g transform="translate(1166 70) scale(1.5)"><path d="M-9 0 L0 -8 L9 0 M-6.5 -2 V8 H6.5 V-2" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1100" y="114" class="tt">Hiša radiatorji</text><g transform="translate(1107 138)" class="gio"><path d="M-1.6 1.5 V-5 A1.6 1.6 0 0 1 1.6 -5 V1.5" fill="none"/><circle cy="4" r="3" style="fill:currentColor;stroke:none"/></g><text x="1120" y="142.5" class="to">deluje nad 50 °C v kotlu</text><g transform="translate(1107 160)" class="gio"><path d="M5.5 0 A5.5 5.5 0 1 1 3.9 -3.9" fill="none"/><path d="M0.6 -4.6 L4.4 -4.4 L4.6 -8.2" fill="none"/></g><text x="1120" y="164.5" class="to">po potrebi restart Logamatica</text><g class="ctip"><rect x="1190" y="50" width="114" height="40" rx="10" fill="var(--ink)"/><text x="1247" y="67" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--card)">Črpalka Grundfos</text><text x="1247" y="82" text-anchor="middle" style="font-size:11px;fill:var(--card)">na stopnji I</text></g></g>
 <path d="M82 512 A42 11 0 0 1 166 512 V610 A42 11 0 0 1 82 610 Z" class="off"/><path d="M82 512 A42 11 0 0 0 166 512" class="off"/>
 <text x="124" y="566" text-anchor="middle" class="tm" style="font-size:12.6px;font-weight:600">Olje</text>
 <path d="M166 587 H288" class="off"/>
 <path d="M260 456 Q260 432 286 430 H400 Q425 432 425 456 V620 H260 Z" class="body"/>
 <path d="M264 474 Q342.5 456 421 474" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-<path d="M295 430 L303 402 H382 L390 430 Z" class="body2"/>
+<path d="M290 430 L297 402 H388 L395 430 Z" class="body2"/>
 <text x="342.5" y="421" text-anchor="middle" class="ts" style="font-weight:600;font-size:10.5px">Logamatic 2107</text>
 <rect x="254" y="620" width="177" height="8" rx="2" class="body2"/>
 <text x="342.5" y="510" text-anchor="middle" class="tt">Kotel</text><text x="342.5" y="528" text-anchor="middle" class="ts">Buderus Logano G125</text>
 <g transform="translate(300 551)" class="gio"><circle r="6.5" fill="none"/><path d="M0 -3.5 V0 L2.6 1.8" fill="none"/></g><text x="313" y="555.5" class="to">22 °C od 00:00</text>
 <g transform="translate(60 0)">
-<rect x="489" y="402" width="178" height="14" rx="3" class="body"/>
-<path d="M497 416 H659 V620 H497 Z" class="body"/>
-<rect x="509" y="416" width="138" height="204" class="body2"/>
-<text x="578" y="438" text-anchor="middle" class="tt">Peč</text><text x="578" y="454" text-anchor="middle" class="ts">Buderus Logano G201</text>
-<rect x="517" y="464" width="122" height="84" rx="3" class="body"/>
-<rect x="523" y="494" width="5" height="26" rx="2.5" fill="var(--mut)"/>
-<rect x="517" y="560" width="122" height="48" rx="3" class="body"/>
-<rect x="547" y="580" width="62" height="8" rx="4" fill="var(--mut)"/><circle cx="597" cy="584" r="3" fill="var(--ink)"/>
+<rect x="494" y="402" width="168" height="14" rx="3" class="body"/>
+<rect x="497" y="416" width="162" height="204" class="body"/>
+<rect x="507" y="418" width="142" height="40" rx="2" fill="#3a3a3c" stroke="var(--ink)" stroke-width="1.2"/>
+<text x="578" y="435" text-anchor="middle" style="font-size:15px;font-weight:600;fill:#fff">Peč</text><text x="578" y="451" text-anchor="middle" style="font-size:11.5px;fill:#fff">Buderus Logano G201</text>
+<rect x="507" y="464" width="142" height="88" rx="2" fill="#3a3a3c" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="514" y="486" width="5" height="30" rx="2.5" fill="#c7c7cc"/>
+<circle cx="580" cy="524" r="11" fill="none" stroke="#c7c7cc" stroke-width="2"/><path d="M580 516 V532 M572 524 H588" stroke="#c7c7cc" stroke-width="1.6"/>
+<rect x="507" y="560" width="142" height="48" rx="2" fill="#3a3a3c" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="548" y="590" width="60" height="6" rx="3" fill="#c7c7cc"/>
 <rect x="491" y="620" width="174" height="8" rx="2" class="body2"/>
-<rect x="499" y="384" width="80" height="16" rx="4" fill="var(--orange)"/><text x="539" y="395.5" text-anchor="middle" style="font-size:9.6px;font-weight:700;fill:#fff">Imit 40 / 65</text>
-<rect x="585" y="384" width="72" height="16" rx="4" fill="var(--mut)"/><text x="621" y="395.5" text-anchor="middle" style="font-size:9.6px;font-weight:700;fill:var(--card)">ATA212 · 70</text>
+<rect x="489" y="384" width="88" height="17" rx="4" fill="var(--orange)"/><text x="533" y="396.5" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#fff">Imit 40 / 65</text>
+<rect x="583" y="384" width="82" height="17" rx="4" fill="var(--mut)"/><text x="624" y="396.5" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:var(--card)">ATA212 · 70</text>
 </g>
 </svg>
