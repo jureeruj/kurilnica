@@ -13,7 +13,7 @@
    IDEA: kurilnica sama je obrazec: vpišeš tja, kjer termometer visi
    LAYOUT: naslov, dva zavihka (Vnos / Razlaga), shema v beli kartici, pod njo priporočilo, seje in odčitki */
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);
---sep:light-dark(#d2d2d7,#38383a);--fill:light-dark(#f2f2f4,#2c2c2e);--fill2:light-dark(#e5e5ea,#3a3a3c);--red:light-dark(#ff3b30,#ff453a);--blue:light-dark(#007aff,#0a84ff);--orange:light-dark(#ff9500,#ff9f0a);--green:light-dark(#34c759,#30d158);--pipered:light-dark(#d9675f,#d3736d);--pipeblue:light-dark(#5b8fc6,#6b9bd0);
+--sep:light-dark(#d2d2d7,#38383a);--fill:light-dark(#f2f2f4,#2c2c2e);--fill2:light-dark(#e5e5ea,#3a3a3c);--red:light-dark(#ff3b30,#ff453a);--blue:light-dark(#007aff,#0a84ff);--orange:light-dark(#ff9500,#ff9f0a);--green:light-dark(#34c759,#30d158);--pipered:var(--red);--pipeblue:var(--blue);
 --pipe:light-dark(#e6e6eb,#2e2e30);
 --s-kotel:light-dark(#257de0,#338ced);--s-pec:light-dark(#f47230,#e76624);--s-bojler:light-dark(#00b894,#00a888);--s-soba1:light-dark(#008a17,#0aac23);--s-soba2:light-dark(#6a4ce2,#9887ef)}
 *{box-sizing:border-box;min-width:0}
@@ -42,11 +42,11 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill:var(--ink)}
 .mx{stroke:var(--pipeblue)}.pr{stroke:var(--pipered)}.pb{stroke:var(--pipeblue)}.pn{stroke:var(--pipe)}
 .quiet .valve{stroke:var(--mut);stroke-width:1.1;fill:var(--card)}.quiet line[stroke="var(--ink)"]{stroke:var(--mut)}.quiet .wire{stroke:var(--sep)}.quiet .off{stroke:var(--sep)}.quiet .bodyn{stroke:var(--fill2)}.quiet .doorn{stroke:var(--fill2)}
-@supports(corner-shape:squircle){*{corner-shape:squircle}}
+@supports(corner-shape:superellipse(1.5)){*{corner-shape:superellipse(1.5)}}
 .ctip{opacity:0;transition:opacity .15s;pointer-events:none}.cg{outline:none}.cg:hover .ctip,.cg:focus .ctip{opacity:1}
 .cardv{fill:var(--card);stroke:var(--sep);stroke-width:1}
 .pump{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
-.tt{font-size:15px;font-weight:600;letter-spacing:-.01em}.ts{font-size:11.5px;fill:var(--ink)!important}.tm{font-size:11.5px;fill:var(--mut)!important}.to{font-size:11.5px;font-weight:600;fill:var(--orange)!important}
+.tt{font-size:15px;font-weight:600;letter-spacing:-.01em}.ts{font-size:11.5px;fill:var(--ink)!important}.tm{font-size:11.5px;fill:var(--mut)!important}.to{font-size:11.5px;font-weight:600;fill:var(--ink)!important}
 .body{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}.body2{fill:var(--fill2);stroke:var(--ink);stroke-width:1.2}.valve{fill:var(--card);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.tl{font-size:11.5px}.tl2{font-size:10.5px;fill:var(--mut)!important}
 .bodyn{fill:var(--fill);stroke:var(--sep);stroke-width:1.4}.frontn{fill:var(--fill2);stroke:var(--sep);stroke-width:1.2}.doorn{fill:none;stroke:var(--sep);stroke-width:1.2}
 .front{fill:light-dark(#3a3a3c,#2c2c2e);stroke:var(--ink);stroke-width:1.2}.door{fill:light-dark(#48484a,#3a3a3c);stroke:light-dark(#1d1d1f,#636366);stroke-width:1.2}.plate{fill:light-dark(#1d1d1f,#000)}
@@ -54,7 +54,7 @@ svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill
 .wire{stroke:var(--mut);stroke-width:1.4;stroke-dasharray:2 4;stroke-linecap:round}
 .flow{stroke:#fff;stroke-opacity:.75;stroke-width:2.2;stroke-dasharray:3 15;stroke-linecap:round;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}@media(prefers-reduced-motion:reduce){.flow{animation:none;display:none}}
 .step{fill:var(--orange);stroke:var(--card);stroke-width:2}.stept{font-size:14px;font-weight:700;fill:#fff!important}
-.gim{color:var(--mut);stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.gio{color:var(--orange);stroke:var(--orange);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gim{color:var(--mut);stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.gio{color:var(--ink);stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .off{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 6}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:34px 4px 0;font-size:12px;color:var(--mut)}
 .legend.icons{margin-top:6px}
