@@ -31,8 +31,9 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px;margin:36px 4px 12px}.h2s{ma
 .pill.ok i{background:var(--green)}.pill.wait i{background:var(--orange)}.pill.err i{background:var(--red)}
 .gear{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--ink)}
 .gear svg{width:22px;height:22px}
-.tabs{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--fill2);border-radius:12px;padding:3px;margin:20px 0 0;width:min(100%,380px)}
-.tabs button{all:unset;cursor:pointer;text-align:center;font-weight:600;font-size:15px;padding:8px 18px;border-radius:9px;color:var(--ink)}
+.tabs{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill2);border-radius:12px;padding:3px;margin:20px 0 0;width:min(100%,560px)}
+.tabs button{all:unset;cursor:pointer;text-align:center;font-weight:600;font-size:15px;padding:8px 10px;border-radius:9px;color:var(--ink)}
+@media (max-width:420px){.tabs button{font-size:13px;padding:8px 4px}}
 .tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .tabs button:focus-visible{outline:3px solid var(--orange)}
 .panel{background:var(--card);border-radius:22px;padding:clamp(12px,2vw,24px);margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.05)}
@@ -69,10 +70,11 @@ svg text{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;fill
 .li small{grid-column:1/-1;color:var(--mut);font-size:14px}
 button.li{all:unset;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 18px;align-items:baseline;cursor:pointer;width:100%;box-sizing:border-box}
 button.li:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.li span.ok{color:var(--green)}.li span.warn{color:var(--orange)}
 .tag{font-size:12px;font-weight:600;color:var(--orange);margin-left:6px}
 /* entry header */
 .ehead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:2px 2px 14px}
-.seg{display:inline-grid;grid-template-columns:repeat(4,auto);background:var(--fill);border-radius:10px;padding:3px}
+.seg{display:inline-grid;grid-template-columns:repeat(3,auto);background:var(--fill);border-radius:10px;padding:3px}
 @media (max-width:600px){.seg{display:grid;width:100%}.seg button{text-align:center;padding:7px 4px}.when{width:100%}}
 .seg button{all:unset;cursor:pointer;font-size:15px;font-weight:600;padding:7px 13px;border-radius:8px;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
@@ -176,7 +178,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   </div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="t-vnos" aria-controls="p-vnos" aria-selected="true">Vnos</button>
-    <button type="button" role="tab" id="t-razlaga" aria-controls="p-razlaga" aria-selected="false">Razlaga</button>
+    <button type="button" role="tab" id="t-rezultati" aria-controls="p-rezultati" aria-selected="false">Rezultati</button>
+    <button type="button" role="tab" id="t-diagnostika" aria-controls="p-diagnostika" aria-selected="false">Diagnostika</button>
+    <button type="button" role="tab" id="t-sistem" aria-controls="p-sistem" aria-selected="false">Sistem</button>
   </div>
 </header>
 
@@ -193,7 +197,12 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
     <p class="err" id="err" role="alert"></p>
   </div>
 
-  <h2>Naslednji poskus</h2>
+  <h2>Odčitki</h2>
+  <div class="list" id="log"></div>
+</section>
+
+<section class="band" id="p-rezultati" role="tabpanel" aria-labelledby="t-rezultati" hidden>
+  <h2 class="h2s" style="margin-top:20px">Naslednji poskus</h2>
   <div id="reco"></div>
 
   <h2>Seja</h2>
@@ -205,11 +214,16 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <div class="list" id="cmp"></div>
   <p class="small" style="margin-top:8px">Ocena je čas do tople sobe 2 v minutah, s kaznijo za pregreto peč, vroč bojler in restart. Manj je bolje.</p>
 
-  <h2>Odčitki</h2>
-  <div class="list" id="log"></div>
 </section>
 
-<section class="band" id="p-razlaga" role="tabpanel" aria-labelledby="t-razlaga" hidden>
+<section class="band" id="p-diagnostika" role="tabpanel" aria-labelledby="t-diagnostika" hidden>
+  <h2 class="h2s" style="margin-top:20px">Povezava in podatki</h2>
+  <div class="list" id="diag1"></div>
+  <h2>Zadnje stanje</h2>
+  <div class="list" id="diag2"></div>
+</section>
+
+<section class="band" id="p-sistem" role="tabpanel" aria-labelledby="t-sistem" hidden>
   <div class="panel">
     <div class="scroll"><div class="dia">__FULL__</div></div>
   </div>
@@ -247,8 +261,8 @@ const COLS=['id','cas','dogodek','pec','kotel','k1_tece','k1_rdec','k1_moder','b
 const CFG=['ata212','glave_k','glave1','glave2'];
 const CFG0={ata212:'70',glave_k:'1',glave1:'1.5',glave2:'3.25'};
 const NUMS=['pec','kotel','k1_rdec','k1_moder','bojler','soba1','soba2','zunaj','k2_rdec','k2_moder','bojl_rdec','bojl_moder','ata212','imit_l','imit_r'];
-const EV=[['prihod','Prihod'],['zakuril','Zakuril'],['drva','Drva'],['odcitek','Odčitek']];
-const EVN=Object.fromEntries(EV);
+const EV=[['prihod','Prihod'],['odcitek','Odčitek'],['odhod','Odhod']];
+const EVN=Object.fromEntries(EV.concat([['zakuril','Zakuril'],['drva','Drva']]));
 const NAMES={pec:'peč',kotel:'kotel',bojler:'bojler',soba1:'soba 1',soba2:'soba 2',zunaj:'zunaj',grundfos:'Grundfos',wilo:'Wilo',seltron:'Seltron',glave_k:'glava kopalnice',glave1:'glave soba 1',glave2:'glave soba 2',ata212:'ATA212',imit_l:'Imit levi',imit_r:'Imit desni',program:'program',ventil_pec:'ventil peči'};
 const rng=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(+x.toFixed(2));return o};
 const OPT={stage:['I','II','III'],glave:rng(1,5,.25),clock:rng(.5,12,.5),poln:[0,25,50,75,100]};
@@ -440,7 +454,7 @@ function stepOpt(k,v,d){const kd=OK[k];if(kd){const o=OPT[kd].map(String),i=o.in
   const n=num(v);return n==null?null:String(n+d*5)}
 function recommend(S){
   const done=S.filter(s=>s.score!=null);
-  if(!done.length)return {title:'Izhodiščne nastavitve',why:'Še ni cele seje za primerjavo. Ob prihodu vpiši sobi in zunaj, ob zakurjenju vse, nato vsako uro 3 ure. To je prva meritev, s katero bomo primerjali.',ch:null};
+  if(!done.length)return {title:'Izhodiščne nastavitve',why:'Še ni cele seje za primerjavo. Ob prihodu vpiši sobi in zunaj, nato vsako uro odčitek, ob odhodu še zadnjega. To je prva meritev, s katero bomo primerjali.',ch:null};
   const L=done[done.length-1],c=L.cfg,ch=(k,d,why)=>{const to=stepOpt(k,c[k],d);return to==null?null:{k,from:c[k],to,why}};
   let r=null;const F=v=>String(v).replace('.',',');
   if(L.max_pec!=null&&L.max_pec>goals.pec)r=ch('ata212',-1,'Peč je dosegla '+F(L.max_pec)+' °C. ATA212 naj prej priprta zrak.');
@@ -545,15 +559,46 @@ function renderAll(){
   const sel=$('#sess');const keep=sel.value;
   sel.innerHTML=S.slice().reverse().map((s,i)=>'<option value="'+(S.length-1-i)+'">'+dlong(s.start)+' · '+hm(lt(new Date(s.start)))+'</option>').join('')||'<option>Ni sej</option>';
   if(keep&&S[keep])sel.value=keep;
-  renderStats(S[+sel.value]||null);renderCmp(S);renderLog();
+  renderStats(S[+sel.value]||null);renderCmp(S);renderLog();if(!$('#p-diagnostika').hidden)renderDiag();
 }
 $('#sess').onchange=()=>renderStats(S[+$('#sess').value]||null);
 
 /* ---------- tabs ---------- */
-function showTab(n){for(const t of ['vnos','razlaga']){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos';}
-$('#t-vnos').onclick=()=>showTab('vnos');$('#t-razlaga').onclick=()=>showTab('razlaga');
-$('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=$('#t-vnos').getAttribute('aria-selected')==='true'?'razlaga':'vnos';showTab(n);$('#t-'+n).focus()}});
+const TABS=['vnos','rezultati','diagnostika','sistem'];
+function showTab(n){for(const t of TABS){$('#t-'+t).setAttribute('aria-selected',t===n);$('#p-'+t).hidden=t!==n}$('#bar').hidden=n!=='vnos';if(n==='diagnostika')renderDiag()}
+TABS.forEach(t=>$('#t-'+t).onclick=()=>showTab(t));
+$('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TABS.findIndex(t=>$('#t-'+t).getAttribute('aria-selected')==='true');const n=TABS[(c+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];showTab(n);$('#t-'+n).focus()}});
 
+/* ---------- diagnostics ---------- */
+function ago(ms){const m=Math.round(ms/6e4);return m<1?'pravkar':m<60?'pred '+m+' min':m<48*60?'pred '+Math.round(m/60)+' h':'pred '+Math.round(m/1440)+' dnevi'}
+function renderDiag(){
+  const rs=rows(),last=rs[rs.length-1],F=v=>String(v).replace('.',',')+' °C';
+  const row=(t,v,d,lv)=>'<div class="li"><b></b><span class="'+(lv||'')+'"></span><small></small></div>';
+  const fill=(box,items)=>{box.innerHTML=items.map(()=>'<div class="li"><b></b><span></span><small></small></div>').join('');[...box.children].forEach((el,i)=>{const [t,v,d,lv]=items[i];el.querySelector('b').textContent=t;const sp=el.querySelector('span');sp.textContent=v;if(lv)sp.className=lv;el.querySelector('small').textContent=d||''})};
+  const a=[];
+  a.push(['Povezava',ready()?'GitHub':'Samo telefon',ready()?'Odčitki se shranjujejo v '+conn.owner+'/'+conn.repo+'.':'Odčitki so samo v tem telefonu. Odpri stran prek QR kode.',ready()?'ok':'warn']);
+  a.push(['Čaka na pošiljanje',String(queue.length),queue.length?'Ko je povezava, se odčitki pošljejo sami.':'Vse je poslano.',queue.length?'warn':'ok']);
+  if(ready())a.push(['Zadnje pošiljanje',lastOk?ago(Date.now()-lastOk):'še ne',lastErr?'Napaka: '+lastErr+'.':'Brez napak.',lastErr&&lastErr!=='offline'?'warn':'ok']);
+  a.push(['Odčitkov',String(rs.length),S.length+' sej.']);
+  fill($('#diag1'),a);
+  const b=[];
+  if(!last){b.push(['Zadnji odčitek','–','Še ni odčitkov.'])}
+  else{
+    const age=Date.now()-tms(last.cas);
+    b.push(['Zadnji odčitek',ago(age),dshort(last.cas)+' · '+(EVN[last.dogodek]||''),age>3*3600e3?'warn':'ok']);
+    const chk=(k,name,lim,over,msg)=>{const v=num(last[k]);if(v==null)return b.push([name,'–','Ni vpisano.']);const bad=over?v>lim:v<lim;b.push([name,F(v),bad?msg:'V redu.',bad?'warn':'ok'])};
+    chk('pec','Peč',goals.pec,true,'Nad ciljem '+F(goals.pec)+'. Poskusi bolj priprt ATA212.');
+    chk('bojler','Bojler',goals.bojler,true,'Nad ciljem '+F(goals.bojler)+'. Bojler jemlje preveč toplote.');
+    const k=num(last.kotel);
+    b.push(['Kotel',k==null?'–':F(k),k==null?'Ni vpisano.':k>=50?'Nad 50 °C: črpalke bi morale teči.':'Pod 50 °C: črpalke še ne tečejo. Če se ne segreva, preveri peč.',k!=null&&k>=50?'ok':'']);
+    chk('soba2','Soba 2',goals.soba2-.5,false,'Pod ciljem '+F(goals.soba2)+'.');
+    chk('soba1','Soba 1',goals.soba1-.5,false,'Pod ciljem '+F(goals.soba1)+'.');
+    if(k!=null&&k>=50&&num(last.soba2)!=null&&num(last.soba2)<goals.soba2-3&&last.restart!=='da')b.push(['Hiša se ne greje?','preveri','Kotel je topel, soba 2 pa hladna. Če Grundfos ne teče, restartaj Logamatic.','warn']);
+    const miss=['pec','kotel','bojler','soba1','soba2','zunaj'].filter(x=>num(last[x])==null);
+    if(miss.length)b.push(['Manjkajo vrednosti',String(miss.length),miss.map(x=>NAMES[x]).join(', ')+'.']);
+  }
+  fill($('#diag2'),b);
+}
 /* ---------- settings dialog ---------- */
 const dlg=$('#dlg');
 function openDlg(){for(const k of ['soba1','soba2','pec','bojler'])$('#g-'+k).value=String(goals[k]).replace('.',',');dlg.showModal()}
@@ -565,7 +610,7 @@ $('#exp').onclick=()=>{const b=new Blob([toCSV(rows())],{type:'text/csv'});const
 buildEntry();fillForm(null);
 $('#bsave').onclick=save;$('#bcancel').onclick=()=>{editId=null;fillForm(null)};$('#bdel').onclick=del;
 $('#sync').onclick=()=>{if(!ready())openDlg();else sync()};
-showTab(location.hash==='#razlaga'?'razlaga':'vnos');
+showTab(location.hash==='#sistem'?'sistem':'vnos');
 renderAll();sync();
 addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!whenTouched&&!editId)$('#when').value=lt(new Date());sync()}});
